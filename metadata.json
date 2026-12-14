@@ -1,0 +1,6 @@
+{
+  "name": "Verity",
+  "description": "An all-in-one AI platform to build AI agents and run your operations without limits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
