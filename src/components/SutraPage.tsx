@@ -54,9 +54,9 @@ const PLANE_ICONS = [
 ];
 
 const FLOW_ICONS = [
-  <GitMerge className="w-5 h-5 text-blue-300" key="ingest" />,
-  <Network className="w-5 h-5 text-blue-300" key="mcp" />,
-  <Server className="w-5 h-5 text-blue-300" key="serve" />,
+  <GitMerge className="w-5 h-5 text-white" key="ingest" />,
+  <Network className="w-5 h-5 text-white" key="mcp" />,
+  <Server className="w-5 h-5 text-white" key="serve" />,
 ];
 
 const INTEGRATION_ICONS = [
@@ -67,12 +67,12 @@ const INTEGRATION_ICONS = [
 ];
 
 const OUTCOME_ICONS = [
-  <Layers className="w-5 h-5 text-blue-300" key="silos" />,
-  <GitMerge className="w-5 h-5 text-blue-300" key="workflows" />,
-  <Sparkles className="w-5 h-5 text-blue-300" key="grounded" />,
-  <ShieldCheck className="w-5 h-5 text-blue-300" key="compliance" />,
-  <FileSearch className="w-5 h-5 text-blue-300" key="institutional" />,
-  <RefreshCw className="w-5 h-5 text-blue-300" key="continuous" />,
+  <Layers className="w-5 h-5 text-white" key="silos" />,
+  <GitMerge className="w-5 h-5 text-white" key="workflows" />,
+  <Sparkles className="w-5 h-5 text-white" key="grounded" />,
+  <ShieldCheck className="w-5 h-5 text-white" key="compliance" />,
+  <FileSearch className="w-5 h-5 text-white" key="institutional" />,
+  <RefreshCw className="w-5 h-5 text-white" key="continuous" />,
 ];
 
 export function SutraPage({ onNavigate }: SutraPageProps) {
@@ -113,13 +113,9 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
 
   return (
     <div className="bg-white text-black">
-      {/* Section 1: Sutra Hero (Black with animated monochrome wave backdrop + blue glow) */}
-      <section className="relative overflow-hidden bg-black text-white pt-28 pb-20 sm:pt-36 sm:pb-28">
+      {/* Section 1: Sutra Hero (Black with animated monochrome wave backdrop) */}
+      <section className="relative overflow-hidden bg-black text-white min-h-[100vh] flex items-center pt-28 pb-20 sm:pt-32 sm:pb-24">
         <BlackWaveBackdrop />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(59,130,246,0.22)_0%,transparent_48%)]"
-        />
 
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
@@ -127,11 +123,11 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: VERITY_EASE }}
-              className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-zinc-950/80 px-4 py-1.5"
+              className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-black px-4 py-1.5"
             >
-              <span className="eyebrow text-zinc-300">Sutra</span>
-              <span className="h-1 w-1 rounded-full bg-blue-400" aria-hidden="true" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-blue-200 font-semibold">
+              <span className="eyebrow text-white">Sutra</span>
+              <span className="h-1 w-1 rounded-full bg-white" aria-hidden="true" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-white font-semibold">
                 Beta
               </span>
             </motion.div>
@@ -142,7 +138,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
               delay={0.05}
               lines={[
                 { text: 'AI Is Only As Smart' },
-                { text: 'As Its Context.', className: 'text-zinc-400' },
+                { text: 'As Its Context.', className: 'text-white' },
               ]}
               className="display text-[clamp(2.55rem,5.8vw,4.75rem)] font-semibold leading-[1.02] text-white [text-wrap:balance]"
             />
@@ -151,7 +147,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12, ease: VERITY_EASE }}
-              className="mx-auto mt-6 max-w-2xl text-base sm:text-[19px] leading-relaxed text-zinc-300"
+              className="mx-auto mt-6 max-w-2xl text-base sm:text-[19px] leading-relaxed text-white"
             >
               Sutra is THQ.Digital&apos;s context and memory layer — the substrate every agent, AI
               worker, and Ritvam reads from to act on real enterprise context, not generic model
@@ -162,7 +158,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16, ease: VERITY_EASE }}
-              className="mt-4 font-mono text-xs text-zinc-400 tracking-wide"
+              className="mt-4 font-mono text-xs text-white tracking-wide"
             >
               Ritvam governs. MIRA infers. Sutra connects.
             </motion.p>
@@ -193,16 +189,16 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="eyebrow text-zinc-500">Context Substrate</p>
+              <p className="eyebrow text-black">Context Substrate</p>
               <AnimatedText
                 as="h2"
                 lines={[
                   { text: 'Three planes.' },
-                  { text: 'One tenant-isolated store.', className: 'text-zinc-500' },
+                  { text: 'One tenant-isolated store.', className: 'text-black' },
                 ]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
               />
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-black">
                 The same underlying data serves all three planes. The planes describe how it is used
                 — for retrieval, for memory, for analytics — not where it lives.
               </p>
@@ -212,22 +208,18 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
             {SUTRA_PLANES.map((plane, idx) => (
               <Reveal key={plane.id} delay={idx * 0.06} className="flex">
-                <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-black/10 bg-white p-7 sm:p-8 hover:border-black/35 hover:shadow-[0_20px_48px_-28px_rgba(0,0,0,0.16)] transition-colors">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_4%,rgba(59,130,246,0.22)_0%,transparent_55%)]"
-                  />
+                <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-black/15 bg-white p-7 sm:p-8 hover:border-black/40 transition-colors">
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3">
-                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-zinc-100">
+                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/15 bg-white">
                         {PLANE_ICONS[idx]}
                       </AnimatedIconBadge>
-                      <span className="font-mono text-xs text-zinc-500 tnum">
+                      <span className="font-mono text-xs text-black tnum">
                         {plane.priority}
                       </span>
                     </div>
                     <h3 className="display mt-6 text-xl font-semibold text-black">{plane.title}</h3>
-                    <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-zinc-600">
+                    <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-black">
                       {plane.description}
                     </p>
                   </div>
@@ -244,16 +236,16 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="eyebrow text-zinc-400">Data Flows</p>
+              <p className="eyebrow text-white">Data Flows</p>
               <AnimatedText
                 as="h2"
                 lines={[
                   { text: 'Three flows.' },
-                  { text: 'Three distinct mechanisms.', className: 'text-zinc-400' },
+                  { text: 'Three distinct mechanisms.', className: 'text-white' },
                 ]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-white [text-wrap:balance]"
               />
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-300">
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-white">
                 Conflating these — in particular, routing all data through one channel — is the most
                 common way a context layer goes wrong.
               </p>
@@ -263,23 +255,19 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
             {SUTRA_FLOWS.map((flow, idx) => (
               <Reveal key={flow.id} delay={idx * 0.06} className="flex">
-                <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-white/15 bg-zinc-950/90 p-7 sm:p-8 hover:border-white/35 transition-colors">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_4%,rgba(59,130,246,0.22)_0%,transparent_58%)]"
-                  />
+                <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-white/20 bg-black p-7 sm:p-8 hover:border-white/45 transition-colors">
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3">
-                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black">
+                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-black">
                         {FLOW_ICONS[idx]}
                       </AnimatedIconBadge>
-                      <span className="font-mono text-xs text-zinc-400 tnum">{flow.step}</span>
+                      <span className="font-mono text-xs text-white tnum">{flow.step}</span>
                     </div>
-                    <p className="mt-6 font-mono text-xs text-blue-200">{flow.mechanism}</p>
+                    <p className="mt-6 font-mono text-xs text-white">{flow.mechanism}</p>
                     <h3 className="display mt-1.5 text-xl font-semibold text-white">
                       {flow.title}
                     </h3>
-                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-white">
                       {flow.description}
                     </p>
                   </div>
@@ -296,16 +284,16 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
           <Reveal>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div className="max-w-3xl">
-                <p className="eyebrow text-zinc-500">Integrations</p>
+                <p className="eyebrow text-black">Integrations</p>
                 <AnimatedText
                   as="h2"
                   lines={[
                     { text: 'Third-party connectors' },
-                    { text: 'live inside Sutra.', className: 'text-zinc-500' },
+                    { text: 'live inside Sutra.', className: 'text-black' },
                   ]}
                   className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
                 />
-                <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
+                <p className="mt-4 text-base sm:text-lg leading-relaxed text-black">
                   Sutra’s MCP federation is how CRM, ERP, cloud, and communication tools connect to
                   the platform — integrations are a capability of the intelligence layer, not a
                   separate product.
@@ -324,15 +312,15 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SUTRA_INTEGRATIONS.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.05} className="flex">
-                <InteractiveCard className="flex flex-col justify-between w-full rounded-3xl border border-black/10 bg-zinc-50/70 p-6 hover:border-black/35 hover:bg-white transition-colors">
+                <InteractiveCard className="flex flex-col justify-between w-full rounded-3xl border border-black/15 bg-white p-6 hover:border-black/40 transition-colors">
                   <div>
-                    <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white">
+                    <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/15 bg-white">
                       {INTEGRATION_ICONS[idx]}
                     </AnimatedIconBadge>
                     <h3 className="display mt-5 text-lg font-semibold text-black">
                       {item.category}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-600">{item.systems}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-black">{item.systems}</p>
                   </div>
                 </InteractiveCard>
               </Reveal>
@@ -348,13 +336,13 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                 transition={{ duration: 0.28, ease: VERITY_EASE }}
                 className="overflow-hidden"
               >
-                <div className="mt-8 rounded-3xl border border-black/10 bg-zinc-50 p-6 sm:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-black/10">
+                <div className="mt-8 rounded-3xl border border-black/15 bg-white p-6 sm:p-8">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-black/15">
                     <div>
                       <p className="font-display text-base font-semibold text-black">
                         MCP Federated Connector Directory
                       </p>
-                      <p className="text-xs text-zinc-600">
+                      <p className="text-xs text-black">
                         Live query connectors governed by tenant-level Ritvam policies.
                       </p>
                     </div>
@@ -366,7 +354,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                     {ENTERPRISE_INTEGRATIONS.map((system) => (
                       <div
                         key={system}
-                        className="flex items-center gap-2.5 rounded-2xl border border-black/10 bg-white px-3.5 py-2.5"
+                        className="flex items-center gap-2.5 rounded-2xl border border-black/15 bg-white px-3.5 py-2.5"
                       >
                         <EnterpriseGlyph name={system} className="w-4 h-4 shrink-0" />
                         <span className="font-display text-xs font-medium text-black truncate">
@@ -388,16 +376,16 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="eyebrow text-zinc-400">Organisational Value</p>
+              <p className="eyebrow text-white">Organisational Value</p>
               <AnimatedText
                 as="h2"
                 lines={[
                   { text: 'What Sutra does' },
-                  { text: 'for your organisation.', className: 'text-zinc-400' },
+                  { text: 'for your organisation.', className: 'text-white' },
                 ]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-white [text-wrap:balance]"
               />
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-300">
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-white">
                 Sutra is not an agent capability — it is infrastructure for the entire enterprise.
                 These are the outcomes it delivers at the organisational level.
               </p>
@@ -407,22 +395,18 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SUTRA_OUTCOMES.map((outcome, idx) => (
               <Reveal key={outcome.id} delay={idx * 0.05} className="flex">
-                <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-white/15 bg-zinc-950/90 p-7 hover:border-white/35 transition-colors">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_4%,rgba(59,130,246,0.2)_0%,transparent_58%)]"
-                  />
+                <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-white/20 bg-black p-7 hover:border-white/45 transition-colors">
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3">
-                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black">
+                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-black">
                         {OUTCOME_ICONS[idx]}
                       </AnimatedIconBadge>
-                      <span className="font-mono text-xs text-zinc-400 tnum">0{idx + 1}</span>
+                      <span className="font-mono text-xs text-white tnum">0{idx + 1}</span>
                     </div>
                     <h3 className="display mt-5 text-xl font-semibold text-white">
                       {outcome.title}
                     </h3>
-                    <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+                    <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-white">
                       {outcome.description}
                     </p>
                   </div>
@@ -439,16 +423,16 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <Reveal className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <p className="eyebrow text-zinc-500">Why This Matters</p>
+                <p className="eyebrow text-black">Why This Matters</p>
                 <AnimatedText
                   as="h2"
                   lines={[
                     { text: 'Generic AI gives' },
-                    { text: 'generic outcomes.', className: 'text-zinc-500' },
+                    { text: 'generic outcomes.', className: 'text-black' },
                   ]}
                   className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
                 />
-                <p className="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-zinc-500">
+                <p className="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-black">
                   Without a context substrate:
                 </p>
 
@@ -458,9 +442,9 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                       key={problem}
                       whileHover={prefersReduced ? undefined : { x: 4 }}
                       transition={VERITY_SPRING}
-                      className="group flex items-start gap-4 rounded-2xl border border-black/10 bg-zinc-50 p-4 sm:p-5 hover:border-black/25 hover:bg-white transition-colors"
+                      className="group flex items-start gap-4 rounded-2xl border border-black/15 bg-white p-4 sm:p-5 hover:border-black/40 transition-colors"
                     >
-                      <AnimatedIconBadge className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white">
+                      <AnimatedIconBadge className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/15 bg-white">
                         <X className="w-4 h-4 text-black" />
                       </AnimatedIconBadge>
                       <p className="mt-1 text-sm sm:text-base font-medium text-black">{problem}</p>
@@ -472,27 +456,23 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
 
             <Reveal delay={0.08} className="lg:col-span-5 flex">
               <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-black bg-black text-white p-8 sm:p-10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.38)]">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_4%,rgba(59,130,246,0.52)_0%,rgba(37,99,235,0.2)_36%,transparent_68%)]"
-                />
                 <div className="relative z-10">
-                  <AnimatedIconBadge className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-zinc-900">
+                  <AnimatedIconBadge className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-black">
                     <Database className="w-5 h-5 text-white" />
                   </AnimatedIconBadge>
-                  <p className="mt-6 font-mono text-xs uppercase tracking-[0.08em] text-blue-200">
+                  <p className="mt-6 font-mono text-xs uppercase tracking-[0.08em] text-white">
                     Sutra · Context &amp; Memory Layer
                   </p>
                   <h3 className="display mt-3 text-2xl sm:text-3xl font-semibold leading-tight text-white [text-wrap:balance]">
                     With Sutra, AI becomes operationally real.
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+                  <p className="mt-4 text-sm leading-relaxed text-white">
                     Connect semantic retrieval, entity memory graphs, and MCP federated queries so
                     every agent and Ritvam control acts on shared enterprise truth.
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-8 pt-6 border-t border-white/15">
+                <div className="relative z-10 mt-8 pt-6 border-t border-white/20">
                   <RollingButton
                     variant="inverse"
                     className="w-full"
@@ -516,16 +496,16 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
         <BlackWaveBackdrop />
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8 text-center">
           <Reveal>
-            <p className="eyebrow text-zinc-400">Sutra Beta</p>
+            <p className="eyebrow text-white">Sutra Beta</p>
             <AnimatedText
               as="h2"
               lines={[
                 { text: 'Turn enterprise knowledge into' },
-                { text: 'the substrate every agent reads.', className: 'text-zinc-400' },
+                { text: 'the substrate every agent reads.', className: 'text-white' },
               ]}
               className="display mx-auto mt-3 max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.06] text-white [text-wrap:balance]"
             />
-            <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-300">
+            <p className="mx-auto mt-4 max-w-2xl text-base text-white">
               See how Sutra connects your systems to power governed, context-aware AI workflows.
             </p>
 
@@ -549,7 +529,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
                   transition={{ duration: 0.22, ease: VERITY_EASE }}
-                  className="mx-auto mt-8 max-w-md rounded-2xl border border-white/20 bg-zinc-950/90 p-5 text-left"
+                  className="mx-auto mt-8 max-w-md rounded-2xl border border-white/25 bg-black p-5 text-left"
                 >
                   {waitlistJoined ? (
                     <div className="flex items-center gap-3 text-sm text-white">
@@ -558,7 +538,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                       </span>
                       <div>
                         <p className="font-semibold">You&apos;re on the Sutra Beta waiting list.</p>
-                        <p className="text-xs text-zinc-400">
+                        <p className="text-xs text-white">
                           Confirmation queued for {waitlistEmail}.
                         </p>
                       </div>
@@ -567,7 +547,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                     <form onSubmit={handleWaitlistSubmit} noValidate className="space-y-3">
                       <label
                         htmlFor="sutra-waitlist-email"
-                        className="block font-mono text-xs text-zinc-300"
+                        className="block font-mono text-xs text-white"
                       >
                         Enter work email to reserve Sutra Beta access
                       </label>
@@ -578,14 +558,14 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                           value={waitlistEmail}
                           onChange={(e) => setWaitlistEmail(e.target.value)}
                           placeholder="architect@enterprise.com"
-                          className="flex-1 rounded-full border border-white/20 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white"
+                          className="flex-1 rounded-full border border-white/25 bg-black px-4 py-2.5 text-sm text-white placeholder:text-white/60 focus:outline-none focus:border-white"
                         />
                         <RollingButton type="submit" variant="inverse">
                           Reserve Spot
                         </RollingButton>
                       </div>
                       {waitlistError && (
-                        <p role="alert" className="text-xs text-zinc-300">
+                        <p role="alert" className="text-xs text-white">
                           {waitlistError}
                         </p>
                       )}
@@ -603,7 +583,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <Reveal className="lg:col-span-5">
-              <p className="eyebrow text-zinc-500">Frequently Asked Questions</p>
+              <p className="eyebrow text-black">Frequently Asked Questions</p>
               <AnimatedText
                 as="h2"
                 lines={[{ text: 'Everything you need to know about the THQ.Digital platform.' }]}
@@ -611,7 +591,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
               />
             </Reveal>
 
-            <div className="lg:col-span-7 divide-y divide-black/10 border-y border-black/10">
+            <div className="lg:col-span-7 divide-y divide-black/15 border-y border-black/15">
               {SUTRA_FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -622,7 +602,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       className="flex w-full items-center justify-between gap-4 py-5 text-left cursor-pointer group"
                     >
-                      <span className="font-display text-base sm:text-lg font-medium text-black group-hover:text-zinc-600 transition-colors">
+                      <span className="font-display text-base sm:text-lg font-medium text-black group-hover:text-black/70 transition-colors">
                         {faq.question}
                       </span>
                       <motion.span
@@ -633,7 +613,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
                           isOpen
                             ? 'bg-black text-white border-black'
-                            : 'border-black/15 text-zinc-700 group-hover:border-black/40'
+                            : 'border-black/20 text-black group-hover:border-black'
                         }`}
                       >
                         <Plus className="w-4 h-4" />
@@ -648,7 +628,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
                           transition={{ duration: 0.25, ease: VERITY_EASE }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-5 pr-8 text-sm sm:text-base leading-relaxed text-zinc-600">
+                          <p className="pb-5 pr-8 text-sm sm:text-base leading-relaxed text-black">
                             {faq.answer}
                           </p>
                         </motion.div>

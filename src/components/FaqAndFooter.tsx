@@ -130,7 +130,7 @@ export function BottomCta({ onNavigate }: FaqAndFooterProps) {
 
 export function Footer({ onNavigate }: FaqAndFooterProps) {
   return (
-    <footer className="relative overflow-hidden border-t border-white/15 bg-black text-white py-14 sm:py-16">
+    <footer className="relative overflow-hidden bg-black text-white py-14 sm:py-16">
       <BlackWaveBackdrop />
       <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">

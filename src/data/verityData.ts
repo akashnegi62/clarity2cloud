@@ -426,41 +426,56 @@ export const FAQS: FaqItem[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: 'why-prompt-guardrails-fail-regulated-ai',
-    date: 'Oct 28, 2026',
+    slug: 'enterprise-ai-adoption-playbook',
+    date: 'Dec 12, 2026',
     readTime: '6 min read',
-    title: 'Why prompt-level guardrails fail infosec review in regulated enterprises',
+    title: 'Guide · Enterprise AI Adoption Playbook',
     excerpt:
-      'Controls that live inside system prompts can be ignored or overridden. Architectural governance enforces policy at the execution chokepoint.',
+      'A structured framework for moving AI initiatives from isolated pilots to governed production systems in regulated environments.',
     paragraphs: [
-      'Anyone can wire up an autonomous agent in a weekend. Yet when a bank, insurer, or healthcare provider submits that agent to risk and infosec review, approval stalls immediately.',
-      'The reason is structural: most agent frameworks place safety rules inside natural-language prompts rather than enforceable architecture. An edge-case tool call or prompt injection bypasses intent checks with zero audit visibility.',
-      'Ritvam solves this by separating execution from governance. Every incoming query and outgoing response traverses a mandatory entry and exit chokepoint where identity, injection defense, and immutable logging happen outside the model context.',
+      'Moving artificial intelligence from isolated experimental pilots into governed enterprise production requires a rigorous, repeatable framework that addresses cloud readiness, data permissions, and security compliance simultaneously.',
+      'Clarity2Cloud Technology advises enterprises on establishing foundational ingestion layers, role-based tool guardrails, and immutable audit trails before scaling agentic workflows across business units.',
+      'By aligning executive sponsorship with strict infosec review checkpoints, organizations can eliminate operational drag and successfully scale AI workloads that pass the most stringent audits.',
     ],
   },
   {
-    slug: 'separation-of-concerns-ai-control-plane',
-    date: 'Oct 14, 2026',
-    readTime: '5 min read',
-    title: 'Separation of concerns: Governance, Context, and Sovereign Inference',
+    slug: 'on-premise-vs-cloud-ai-tco-framework',
+    date: 'Nov 28, 2026',
+    readTime: '8 min read',
+    title: 'Analysis · On-Premise vs. Cloud AI: TCO Framework',
     excerpt:
-      'Why bundling retrieval, model hosting, and compliance logging into a single opaque wrapper breaks enterprise procurement.',
+      'How enterprise leaders evaluate total cost of ownership, latency, and security trade-offs between self-hosted infrastructure and cloud AI services.',
     paragraphs: [
-      'Most enterprise AI tools are chatbots with dashboards bolted on. When retrieval, policy checks, and model calls are tightly coupled, teams cannot swap models or verify where sensitive records traveled.',
-      'By splitting the stack into Ritvam (governance), Sutra (enterprise context and entity graphs), and MIRA (sovereign routing), each layer becomes independently auditable and deployable across SaaS, VPC, or air-gapped hardware.',
+      'Evaluating total cost of ownership (TCO) for enterprise AI requires weighing capital expenditure on dedicated GPU clusters against variable cloud API inference expenses and data egress fees.',
+      'For banks, healthcare providers, and regulated buyers handling sensitive PII, on-premise hardware appliances deployed via GPUMonk combined with air-gapped control planes often deliver superior long-term economics and zero regulatory friction.',
+      'Our architectural analysis provides decision-makers with quantitative trade-off models balancing token throughput, inference latency, compliance overhead, and infrastructure durability.',
     ],
   },
   {
-    slug: 'sovereign-inference-india-capacity',
-    date: 'Sep 30, 2026',
-    readTime: '4 min read',
-    title: 'Own the routing, not the hardware: Designing MIRA for sovereign capacity',
+    slug: 'data-residency-ai-governance-guide',
+    date: 'Nov 14, 2026',
+    readTime: '7 min read',
+    title: 'Compliance · Data Residency & AI Governance Guide',
     excerpt:
-      'How smart routing across open-weight and frontier models keeps regulated workloads inside local jurisdiction without hardware lock-in.',
+      'Navigating data sovereignty, auditability, and regulatory requirements for enterprise AI workloads across India, the EU, and APAC.',
     paragraphs: [
-      'Data residency mandates require clear guarantees about where tokens are processed. MIRA routes workloads across verified India-hosted inference capacity while preserving open-weight flexibility.',
-      'When dedicated physical isolation is required, teams can pair the exact same control plane with GPUMonk on-premises hardware from single GPUs to full enterprise racks.',
+      'Data residency regulations across India, the European Union, and the Asia-Pacific region mandate strict territorial control over where conversational prompts and context vectors are processed and stored.',
+      'Clarity2Cloud helps organizations architect sovereign AI topologies that enforce boundary isolation, data masking, and automated consent tracking across every LLM call.',
+      'With tamper-evident audit logs and role-scoped retrieval connectors, compliance officers gain complete visibility into model behavior and data access without slowing engineering velocity.',
     ],
+  },
+];
+
+export const INSIGHTS_FAQS: { question: string; answer: string }[] = [
+  {
+    question: 'What does Clarity2Cloud consulting cover?',
+    answer:
+      'Clarity2Cloud Technology provides enterprise AI consulting services that help organizations plan, architect, and operationalize artificial intelligence across cloud, data, and security environments. Our practice covers Sovereign Intelligence, Elastic Infrastructure, Defensive AI, and AI First DevOps to make AI practical, measurable, and scalable in production.',
+  },
+  {
+    question: 'How does Clarity2Cloud help enterprises move AI pilots into production?',
+    answer:
+      'We guide organizations from isolated experiments to production-ready AI systems by establishing pragmatic roadmaps aligned to ROI, engineering resilient cloud and data architectures, and embedding automated governance, security, and cost efficiency into daily operations.',
   },
 ];
 

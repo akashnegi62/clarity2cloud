@@ -86,7 +86,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               : 'text-black focus-visible:outline-black'
           }`}
         >
-          <span className="font-display text-lg font-semibold tracking-tight">THQ.Digital</span>
+          <span className="font-display text-lg font-semibold tracking-tight">Clarity2Cloud</span>
         </a>
 
         {/* Zone 2: 5 concise single-line text links */}
@@ -98,45 +98,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         >
           <button
             type="button"
-            onClick={() => handleLinkClick('home', 'control-plane')}
-            className={`${
-              onDarkBg ? 'hover:text-white' : 'hover:text-black'
-            } transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1`}
-          >
-            Platform
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('home', 'architecture')}
-            className={`${
-              onDarkBg ? 'hover:text-white' : 'hover:text-black'
-            } transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1`}
-          >
-            Architecture
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('home', 'agents')}
-            className={`${
-              onDarkBg ? 'hover:text-white' : 'hover:text-black'
-            } transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1`}
-          >
-            Agents
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('home', 'pricing')}
-            className={`${
-              onDarkBg ? 'hover:text-white' : 'hover:text-black'
-            } transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1`}
-          >
-            Pricing
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('home', 'faq')}
+            onClick={() => handleLinkClick('home')}
             className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentPage === 'brief'
+              currentPage === 'home'
                 ? onDarkBg
                   ? 'text-white'
                   : 'text-black'
@@ -145,7 +109,61 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   : 'hover:text-black'
             }`}
           >
-            FAQ
+            Home
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLinkClick('home', 'about')}
+            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
+              currentPage === 'home'
+                ? onDarkBg
+                  ? 'hover:text-white'
+                  : 'hover:text-black'
+                : onDarkBg
+                  ? 'hover:text-white'
+                  : 'hover:text-black'
+            }`}
+          >
+            About
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLinkClick('home', 'services')}
+            className={`${
+              onDarkBg ? 'hover:text-white' : 'hover:text-black'
+            } transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1`}
+          >
+            Services
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLinkClick('case-studies')}
+            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
+              currentPage === 'case-studies'
+                ? onDarkBg
+                  ? 'text-white'
+                  : 'text-black'
+                : onDarkBg
+                  ? 'hover:text-white'
+                  : 'hover:text-black'
+            }`}
+          >
+            Case Studies
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLinkClick('home', 'insights')}
+            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
+              currentPage === 'home'
+                ? onDarkBg
+                  ? 'hover:text-white'
+                  : 'hover:text-black'
+                : onDarkBg
+                  ? 'hover:text-white'
+                  : 'hover:text-black'
+            }`}
+          >
+            Insights
           </button>
         </nav>
 
@@ -154,9 +172,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           <div className="hidden md:block">
             <RollingButton
               variant={onDarkBg ? 'inverse' : 'primary'}
-              onClick={() => handleLinkClick('dashboard')}
+              onClick={() => handleLinkClick('brief')}
             >
-              Go to Dashboard
+              Book a consultation
             </RollingButton>
           </div>
           <button
@@ -191,11 +209,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           >
             <nav aria-label="Mobile" className="flex flex-col gap-1">
               {[
-                { label: 'Platform', page: 'home' as PageRoute, section: 'control-plane' },
-                { label: 'Architecture', page: 'home' as PageRoute, section: 'architecture' },
-                { label: 'Agents', page: 'home' as PageRoute, section: 'agents' },
-                { label: 'Pricing', page: 'home' as PageRoute, section: 'pricing' },
-                { label: 'FAQ', page: 'home' as PageRoute, section: 'faq' },
+                { label: 'Home', page: 'home' as PageRoute, section: undefined },
+                { label: 'About', page: 'home' as PageRoute, section: 'about' },
+                { label: 'Services', page: 'home' as PageRoute, section: 'services' },
+                { label: 'Case Studies', page: 'case-studies' as PageRoute, section: undefined },
+                { label: 'Insights', page: 'home' as PageRoute, section: 'insights' },
               ].map((item) => (
                 <button
                   key={item.label}
@@ -218,9 +236,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 <RollingButton
                   variant={onDarkBg ? 'inverse' : 'primary'}
                   className="w-full"
-                  onClick={() => handleLinkClick('dashboard')}
+                  onClick={() => handleLinkClick('brief')}
                 >
-                  Go to Dashboard
+                  Book a consultation
                 </RollingButton>
               </div>
             </nav>

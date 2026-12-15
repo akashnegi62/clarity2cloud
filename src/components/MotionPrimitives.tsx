@@ -1,5 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 
 export const VERITY_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -160,32 +167,103 @@ export function AnimatedText({
 }
 
 /**
- * Tactile spring-interactive card wrapper that lets child icons respond to hover.
+ * 3D Cursor Tilt & Specular Shine Interactive Card.
+ * Tracks pointer position with spring-damped physics and casts a dynamic light shine.
  */
 export function InteractiveCard({
   children,
   className = '',
   onClick,
   onMouseEnter,
+  onMouseLeave,
 }: {
   children: React.ReactNode;
   className?: string;
   onClick?: () => void;
   onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }) {
   const prefersReduced = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Normalized cursor coordinates (-0.5 to 0.5)
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  // Smooth, weighted spring physics for 3D tilt
+  const springConfig = { damping: 24, stiffness: 220, mass: 0.35 };
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), springConfig);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReduced || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+
+    // Update cursor spotlight center CSS variables
+    cardRef.current.style.setProperty('--cursor-x', `${e.clientX - rect.left}px`);
+    cardRef.current.style.setProperty('--cursor-y', `${e.clientY - rect.top}px`);
+  };
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    onMouseEnter?.();
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    mouseX.set(0);
+    mouseY.set(0);
+    onMouseLeave?.();
+  };
 
   return (
-    <motion.div
-      onClick={onClick}
-      onMouseEnter={onMouseEnter}
-      whileHover={prefersReduced ? undefined : { y: -4 }}
-      whileTap={prefersReduced ? undefined : { scale: 0.992, y: -1 }}
-      transition={VERITY_SPRING}
-      className={`group ${className}`}
-    >
-      {children}
-    </motion.div>
+    <div style={{ perspective: 1200 }} className="w-full h-full flex flex-1">
+      <motion.div
+        ref={cardRef}
+        onClick={onClick}
+        onMouseMove={handleMouseMove}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          rotateX: prefersReduced ? 0 : rotateX,
+          rotateY: prefersReduced ? 0 : rotateY,
+          transformStyle: 'preserve-3d',
+        }}
+        whileHover={prefersReduced ? undefined : { y: -4, scale: 1.01 }}
+        whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+        transition={VERITY_SPRING}
+        className={`group relative overflow-hidden w-full ${className}`}
+      >
+        {/* Dynamic Specular Light Glare following cursor */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300 select-none mix-blend-overlay"
+          style={{
+            opacity: isHovered && !prefersReduced ? 1 : 0,
+            background:
+              'radial-gradient(420px circle at var(--cursor-x, 50%) var(--cursor-y, 50%), rgba(255, 255, 255, 0.5), transparent 75%)',
+          }}
+        />
+
+        {/* Soft Radial Ambient Spotlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300 select-none"
+          style={{
+            opacity: isHovered && !prefersReduced ? 0.75 : 0,
+            background:
+              'radial-gradient(340px circle at var(--cursor-x, 50%) var(--cursor-y, 50%), rgba(255, 255, 255, 0.16), transparent 65%)',
+          }}
+        />
+
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
@@ -322,16 +400,6 @@ export function AnimatedCounter({
   );
 }
 
-export function BlackWaveBackdrop() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <img
-        src="/assets/aistudio/download_26433d77.png"
-        alt=""
-        referrerPolicy="no-referrer"
-        className="h-full w-full object-cover object-center grayscale contrast-125 opacity-35 animate-hero-wave select-none"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black" />
-    </div>
-  );
+export function BlackWaveBackdrop({ className: _className = '' }: { className?: string }) {
+  return null;
 }

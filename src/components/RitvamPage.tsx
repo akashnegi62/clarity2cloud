@@ -50,10 +50,10 @@ const CAPABILITY_ICONS = [
 ];
 
 const PRINCIPLE_ICONS = [
-  <Lock className="w-5 h-5 text-purple-300" key="arch" />,
-  <ShieldCheck className="w-5 h-5 text-purple-300" key="fail" />,
-  <FileCheck2 className="w-5 h-5 text-purple-300" key="persist" />,
-  <Layers className="w-5 h-5 text-purple-300" key="layered" />,
+  <Lock className="w-5 h-5 text-white" key="arch" />,
+  <ShieldCheck className="w-5 h-5 text-white" key="fail" />,
+  <FileCheck2 className="w-5 h-5 text-white" key="persist" />,
+  <Layers className="w-5 h-5 text-white" key="layered" />,
 ];
 
 export function RitvamPage({ onNavigate }: RitvamPageProps) {
@@ -87,12 +87,8 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
   return (
     <div className="bg-white text-black">
       {/* Section 1: Ritvam Hero (Black with animated monochrome wave backdrop) */}
-      <section className="relative overflow-hidden bg-black text-white pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <section className="relative overflow-hidden bg-black text-white min-h-[100vh] flex items-center pt-28 pb-20 sm:pt-32 sm:pb-24">
         <BlackWaveBackdrop />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(168,85,247,0.22)_0%,transparent_48%)]"
-        />
 
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
@@ -100,11 +96,11 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: VERITY_EASE }}
-              className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-zinc-950/80 px-4 py-1.5"
+              className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-black px-4 py-1.5"
             >
-              <span className="eyebrow text-zinc-300">Governance</span>
-              <span className="h-1 w-1 rounded-full bg-purple-400" aria-hidden="true" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-purple-200 font-semibold">
+              <span className="eyebrow text-white">Governance</span>
+              <span className="h-1 w-1 rounded-full bg-white" aria-hidden="true" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-white font-semibold">
                 Beta
               </span>
             </motion.div>
@@ -115,7 +111,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
               delay={0.05}
               lines={[
                 { text: 'AI Governance' },
-                { text: 'Without Bottlenecks.', className: 'text-zinc-400' },
+                { text: 'Without Bottlenecks.', className: 'text-white' },
               ]}
               className="display text-[clamp(2.55rem,5.8vw,4.75rem)] font-semibold leading-[1.02] text-white [text-wrap:balance]"
             />
@@ -124,7 +120,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12, ease: VERITY_EASE }}
-              className="mx-auto mt-6 max-w-2xl text-base sm:text-[19px] leading-relaxed text-zinc-300"
+              className="mx-auto mt-6 max-w-2xl text-base sm:text-[19px] leading-relaxed text-white"
             >
               Ritvam is THQ.Digital&apos;s governance plane — centralised control over every AI
               agent, model call, and automated action in your enterprise, with the audit trail to
@@ -135,7 +131,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16, ease: VERITY_EASE }}
-              className="mt-4 font-mono text-xs text-zinc-400 tracking-wide"
+              className="mt-4 font-mono text-xs text-white tracking-wide"
             >
               Built for BFSI, legal, and regulated buyers.
             </motion.p>
@@ -166,16 +162,16 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="eyebrow text-zinc-500">Control at the Centre</p>
+              <p className="eyebrow text-black">Control at the Centre</p>
               <AnimatedText
                 as="h2"
                 lines={[
                   { text: 'Set guardrails once.' },
-                  { text: 'Enforce everywhere.', className: 'text-zinc-500' },
+                  { text: 'Enforce everywhere.', className: 'text-black' },
                 ]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
               />
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-black">
                 Ritvam sits at the enforcement layer — not as a suggestion that agents can ignore,
                 but as a mandatory chokepoint in front of every LLM call. Every policy, every audit
                 log, one place.
@@ -186,16 +182,16 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {RITVAM_CAPABILITIES.map((cap, idx) => (
               <Reveal key={cap.id} delay={idx * 0.04} className="flex">
-                <InteractiveCard className="flex flex-col justify-between w-full rounded-3xl border border-black/10 bg-zinc-50/70 p-6 hover:border-black/35 hover:bg-white transition-colors">
+                <InteractiveCard className="flex flex-col justify-between w-full rounded-3xl border border-black/15 bg-white p-6 hover:border-black/40 transition-colors">
                   <div>
                     <div className="flex items-center justify-between">
-                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white">
+                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/15 bg-white">
                         {CAPABILITY_ICONS[idx]}
                       </AnimatedIconBadge>
-                      <span className="font-mono text-xs text-zinc-500 tnum">0{idx + 1}</span>
+                      <span className="font-mono text-xs text-black tnum">0{idx + 1}</span>
                     </div>
                     <h3 className="display mt-5 text-lg font-semibold text-black">{cap.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-600">{cap.description}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-black">{cap.description}</p>
                   </div>
                 </InteractiveCard>
               </Reveal>
@@ -210,16 +206,16 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="eyebrow text-zinc-400">Design Principles</p>
+              <p className="eyebrow text-white">Design Principles</p>
               <AnimatedText
                 as="h2"
                 lines={[
                   { text: 'Governance that holds up' },
-                  { text: "under a buyer's security review.", className: 'text-zinc-400' },
+                  { text: "under a buyer's security review.", className: 'text-white' },
                 ]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-white [text-wrap:balance]"
               />
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-300">
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-white">
                 These are not aspirational statements. They are the architectural constraints that
                 make Ritvam credible to a CISO.
               </p>
@@ -229,24 +225,20 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
             {RITVAM_PRINCIPLES.map((principle, idx) => (
               <Reveal key={principle.id} delay={idx * 0.06} className="flex">
-                <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-white/15 bg-zinc-950/90 p-7 sm:p-8 hover:border-white/35 transition-colors">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_4%,rgba(168,85,247,0.22)_0%,transparent_58%)]"
-                  />
+                <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-white/20 bg-black p-7 sm:p-8 hover:border-white/45 transition-colors">
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3">
-                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black">
+                      <AnimatedIconBadge className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-black">
                         {PRINCIPLE_ICONS[idx]}
                       </AnimatedIconBadge>
-                      <span className="font-mono text-xs text-zinc-400 tnum">
+                      <span className="font-mono text-xs text-white tnum">
                         Principle 0{idx + 1}
                       </span>
                     </div>
                     <h3 className="display mt-6 text-xl sm:text-2xl font-semibold text-white">
                       {principle.title}
                     </h3>
-                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-white">
                       {principle.description}
                     </p>
                   </div>
@@ -263,12 +255,12 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <Reveal className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <p className="eyebrow text-zinc-500">The Problem</p>
+                <p className="eyebrow text-black">The Problem</p>
                 <AnimatedText
                   as="h2"
                   lines={[
                     { text: 'Shadow AI is already' },
-                    { text: 'inside your enterprise.', className: 'text-zinc-500' },
+                    { text: 'inside your enterprise.', className: 'text-black' },
                   ]}
                   className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
                 />
@@ -279,13 +271,13 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
                       key={problem}
                       whileHover={prefersReduced ? undefined : { x: 4 }}
                       transition={VERITY_SPRING}
-                      className="group flex items-start gap-4 rounded-2xl border border-black/10 bg-zinc-50 p-5 hover:border-black/25 hover:bg-white transition-colors"
+                      className="group flex items-start gap-4 rounded-2xl border border-black/15 bg-white p-5 hover:border-black/40 transition-colors"
                     >
-                      <AnimatedIconBadge className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white">
+                      <AnimatedIconBadge className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/15 bg-white">
                         <AlertTriangle className="w-4 h-4 text-black" />
                       </AnimatedIconBadge>
                       <div>
-                        <span className="font-mono text-[11px] text-zinc-500 tnum">
+                        <span className="font-mono text-[11px] text-black tnum">
                           0{idx + 1}
                         </span>
                         <p className="mt-0.5 text-sm sm:text-base font-medium text-black">
@@ -300,27 +292,23 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
 
             <Reveal delay={0.08} className="lg:col-span-5 flex">
               <InteractiveCard className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-black bg-black text-white p-8 sm:p-10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.38)]">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_96%_4%,rgba(168,85,247,0.58)_0%,rgba(126,34,206,0.24)_36%,transparent_68%)]"
-                />
                 <div className="relative z-10">
-                  <AnimatedIconBadge className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-zinc-900">
+                  <AnimatedIconBadge className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-black">
                     <ShieldCheck className="w-5 h-5 text-white" />
                   </AnimatedIconBadge>
-                  <p className="mt-6 font-mono text-xs uppercase tracking-[0.08em] text-purple-200">
+                  <p className="mt-6 font-mono text-xs uppercase tracking-[0.08em] text-white">
                     Ritvam · Enforcement Layer
                   </p>
                   <h3 className="display mt-3 text-2xl sm:text-3xl font-semibold leading-tight text-white [text-wrap:balance]">
                     Ritvam restores governance without slowing innovation.
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+                  <p className="mt-4 text-sm leading-relaxed text-white">
                     Deploy deterministic guardrails, tenant-scoped access control, and two-year
                     immutable audit trails in front of every model and agent.
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-8 pt-6 border-t border-white/15">
+                <div className="relative z-10 mt-8 pt-6 border-t border-white/20">
                   <RollingButton
                     variant="inverse"
                     className="w-full"
@@ -344,16 +332,16 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
         <BlackWaveBackdrop />
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8 text-center">
           <Reveal>
-            <p className="eyebrow text-zinc-400">Governance Beta</p>
+            <p className="eyebrow text-white">Governance Beta</p>
             <AnimatedText
               as="h2"
               lines={[
                 { text: 'Govern every model, agent, and workflow' },
-                { text: 'from one control plane.', className: 'text-zinc-400' },
+                { text: 'from one control plane.', className: 'text-white' },
               ]}
               className="display mx-auto mt-3 max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.06] text-white [text-wrap:balance]"
             />
-            <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-300">
+            <p className="mx-auto mt-4 max-w-2xl text-base text-white">
               Join the beta to gain early visibility and control over your enterprise AI ecosystem.
             </p>
 
@@ -377,7 +365,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
                   transition={{ duration: 0.22, ease: VERITY_EASE }}
-                  className="mx-auto mt-8 max-w-md rounded-2xl border border-white/20 bg-zinc-950/90 p-5 text-left"
+                  className="mx-auto mt-8 max-w-md rounded-2xl border border-white/25 bg-black p-5 text-left"
                 >
                   {waitlistJoined ? (
                     <div className="flex items-center gap-3 text-sm text-white">
@@ -386,7 +374,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
                       </span>
                       <div>
                         <p className="font-semibold">You&apos;re on the Ritvam Beta waiting list.</p>
-                        <p className="text-xs text-zinc-400">
+                        <p className="text-xs text-white">
                           Confirmation queued for {waitlistEmail}.
                         </p>
                       </div>
@@ -395,7 +383,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
                     <form onSubmit={handleWaitlistSubmit} noValidate className="space-y-3">
                       <label
                         htmlFor="ritvam-waitlist-email"
-                        className="block font-mono text-xs text-zinc-300"
+                        className="block font-mono text-xs text-white"
                       >
                         Enter work email to reserve Beta access
                       </label>
@@ -406,14 +394,14 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
                           value={waitlistEmail}
                           onChange={(e) => setWaitlistEmail(e.target.value)}
                           placeholder="ciso@enterprise.com"
-                          className="flex-1 rounded-full border border-white/20 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white"
+                          className="flex-1 rounded-full border border-white/25 bg-black px-4 py-2.5 text-sm text-white placeholder:text-white/60 focus:outline-none focus:border-white"
                         />
                         <RollingButton type="submit" variant="inverse">
                           Reserve Spot
                         </RollingButton>
                       </div>
                       {waitlistError && (
-                        <p role="alert" className="text-xs text-zinc-300">
+                        <p role="alert" className="text-xs text-white">
                           {waitlistError}
                         </p>
                       )}
@@ -431,7 +419,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <Reveal className="lg:col-span-5">
-              <p className="eyebrow text-zinc-500">Frequently Asked Questions</p>
+              <p className="eyebrow text-black">Frequently Asked Questions</p>
               <AnimatedText
                 as="h2"
                 lines={[{ text: 'Everything you need to know about the THQ.Digital platform.' }]}
@@ -439,7 +427,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
               />
             </Reveal>
 
-            <div className="lg:col-span-7 divide-y divide-black/10 border-y border-black/10">
+            <div className="lg:col-span-7 divide-y divide-black/15 border-y border-black/15">
               {RITVAM_FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -450,7 +438,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       className="flex w-full items-center justify-between gap-4 py-5 text-left cursor-pointer group"
                     >
-                      <span className="font-display text-base sm:text-lg font-medium text-black group-hover:text-zinc-600 transition-colors">
+                      <span className="font-display text-base sm:text-lg font-medium text-black group-hover:text-black/70 transition-colors">
                         {faq.question}
                       </span>
                       <motion.span
@@ -461,7 +449,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
                           isOpen
                             ? 'bg-black text-white border-black'
-                            : 'border-black/15 text-zinc-700 group-hover:border-black/40'
+                            : 'border-black/20 text-black group-hover:border-black'
                         }`}
                       >
                         <Plus className="w-4 h-4" />
@@ -476,7 +464,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
                           transition={{ duration: 0.25, ease: VERITY_EASE }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-5 pr-8 text-sm sm:text-base leading-relaxed text-zinc-600">
+                          <p className="pb-5 pr-8 text-sm sm:text-base leading-relaxed text-black">
                             {faq.answer}
                           </p>
                         </motion.div>

@@ -24,6 +24,9 @@ import {
 } from './components/SecondaryPages';
 import { RitvamPage } from './components/RitvamPage';
 import { SutraPage } from './components/SutraPage';
+import { AboutSection } from './components/AboutSection';
+import { ServicesSection } from './components/ServicesSection';
+import { InsightsSection } from './components/SecondaryPages';
 import { VERITY_EASE } from './components/MotionPrimitives';
 
 export default function App() {
@@ -60,6 +63,9 @@ export default function App() {
                 transition={{ duration: 0.2, ease: VERITY_EASE }}
               >
                 <HeroSection onNavigate={handleNavigate} />
+                <AboutSection onNavigate={handleNavigate} />
+                <ServicesSection onNavigate={handleNavigate} />
+                <InsightsSection onNavigate={handleNavigate} />
                 <FeaturesShowcase onNavigate={handleNavigate} />
                 <UseCasesSection />
                 <HowItWorksAndTeam onNavigate={handleNavigate} />
@@ -93,6 +99,8 @@ export default function App() {
                 <SutraPage onNavigate={handleNavigate} />
               </motion.div>
             )}
+
+
 
             {page === 'dashboard' && (
               <motion.div
