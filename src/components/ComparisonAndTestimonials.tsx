@@ -129,19 +129,19 @@ export function ComparisonAndTestimonials({ onNavigate }: ComparisonAndTestimoni
         </div>
       </section>
 
-      {/* Section 8: Why THQ.Digital wins + Metrics (White) */}
+      {/* Section 8: Why Clarity2Cloud wins + Metrics (White) */}
       <section className="py-20 sm:py-28 bg-white text-black border-t border-black/10">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="eyebrow text-zinc-500">Why THQ.Digital wins</p>
+              <p className="eyebrow text-zinc-500">Why Clarity2Cloud wins</p>
               <AnimatedText
                 as="h2"
                 lines={[{ text: 'Not another wrapper. An actual control plane.' }]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
               />
               <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
-                Most “enterprise AI” is a chatbot with a dashboard bolted on. THQ is infrastructure
+                Most “enterprise AI” is a chatbot with a dashboard bolted on. Clarity2Cloud is infrastructure
                 — governance, context, and sovereign inference as distinct, auditable pillars.
               </p>
             </div>

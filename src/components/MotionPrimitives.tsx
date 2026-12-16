@@ -15,12 +15,16 @@ export const VERITY_SPRING = { type: 'spring', stiffness: 380, damping: 26 } as 
 export function Reveal({
   children,
   delay = 0,
-  y = 20,
+  y = 22,
+  x = 0,
+  scale = 0.985,
   className = '',
 }: {
   children: React.ReactNode;
   delay?: number;
   y?: number;
+  x?: number;
+  scale?: number;
   className?: string;
 }) {
   const prefersReduced = useReducedMotion();
@@ -31,10 +35,10 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y, x, scale }}
+      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.55, delay, ease: VERITY_EASE }}
+      transition={{ duration: 0.58, delay, ease: VERITY_EASE }}
       className={className}
     >
       {children}
@@ -138,16 +142,16 @@ export function AnimatedText({
                   <React.Fragment key={`${lineIdx}-${wIdx}`}>
                     <span className="inline-block overflow-hidden align-bottom pt-[0.06em] -mt-[0.06em] pb-[0.14em] -mb-[0.14em]">
                       <motion.span
-                        className="inline-block"
-                        initial={{ y: '100%', opacity: 0 }}
+                        className="inline-block will-change-transform"
+                        initial={{ y: '115%', opacity: 0, filter: 'blur(4px)' }}
                         animate={
                           shouldAnimateIn
-                            ? { y: '0%', opacity: 1 }
-                            : { y: '100%', opacity: 0 }
+                            ? { y: '0%', opacity: 1, filter: 'blur(0px)' }
+                            : { y: '115%', opacity: 0, filter: 'blur(4px)' }
                         }
                         transition={{
-                          duration: 0.48,
-                          delay: delay + idx * 0.028,
+                          duration: 0.56,
+                          delay: delay + idx * 0.036,
                           ease: VERITY_EASE,
                         }}
                       >
@@ -327,12 +331,17 @@ export function RollingButton({
     <motion.button
       type={type}
       onClick={onClick}
-      whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.015 }}
-      whileTap={prefersReduced ? undefined : { y: 0, scale: 0.975 }}
+      whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
+      whileTap={prefersReduced ? undefined : { y: 0, scale: 0.965 }}
       transition={VERITY_SPRING}
       className={`${baseStyles} ${variantStyles} ${className}`}
     >
-      <span className="relative inline-flex flex-col h-[1.25em] overflow-hidden leading-[1.25em]">
+      {/* Subtle sheen highlight sweep on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+      />
+      <span className="relative z-10 inline-flex flex-col h-[1.25em] overflow-hidden leading-[1.25em]">
         <span className="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
           {children}
         </span>
@@ -344,7 +353,7 @@ export function RollingButton({
         </span>
       </span>
       {icon && (
-        <span className="transition-transform duration-200 group-hover:translate-x-1 shrink-0">
+        <span className="relative z-10 transition-transform duration-200 group-hover:translate-x-1 shrink-0">
           {icon}
         </span>
       )}

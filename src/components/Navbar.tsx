@@ -24,7 +24,10 @@ function isDarkColor(rgb: string): boolean | null {
 export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [onDarkBg, setOnDarkBg] = useState(
-    currentPage === 'home' || currentPage === 'ritvam' || currentPage === 'sutra'
+    currentPage === 'home' ||
+      currentPage === 'ritvam' ||
+      currentPage === 'sutra' ||
+      currentPage === 'partners'
   );
 
   useEffect(() => {
@@ -43,7 +46,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         }
       }
       setOnDarkBg(
-        (currentPage === 'home' || currentPage === 'ritvam' || currentPage === 'sutra') &&
+        (currentPage === 'home' ||
+          currentPage === 'ritvam' ||
+          currentPage === 'sutra' ||
+          currentPage === 'partners') &&
           window.scrollY < 400
       );
     };
@@ -96,10 +102,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             onDarkBg ? 'text-zinc-300' : 'text-zinc-600'
           }`}
         >
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => handleLinkClick('home')}
-            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
+            className={`relative transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
               currentPage === 'home'
                 ? onDarkBg
                   ? 'text-white'
@@ -110,36 +117,41 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             }`}
           >
             Home
-          </button>
-          <button
+            {currentPage === 'home' && (
+              <motion.span
+                layoutId="nav-active-underline"
+                className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] rounded-full ${
+                  onDarkBg ? 'bg-white' : 'bg-black'
+                }`}
+              />
+            )}
+          </motion.button>
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => handleLinkClick('home', 'about')}
             className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentPage === 'home'
-                ? onDarkBg
-                  ? 'hover:text-white'
-                  : 'hover:text-black'
-                : onDarkBg
-                  ? 'hover:text-white'
-                  : 'hover:text-black'
+              onDarkBg ? 'hover:text-white' : 'hover:text-black'
             }`}
           >
             About
-          </button>
-          <button
+          </motion.button>
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => handleLinkClick('home', 'services')}
             className={`${
               onDarkBg ? 'hover:text-white' : 'hover:text-black'
             } transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1`}
           >
             Services
-          </button>
-          <button
+          </motion.button>
+          <motion.button
             type="button"
-            onClick={() => handleLinkClick('case-studies')}
-            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentPage === 'case-studies'
+            whileTap={{ scale: 0.95 }}
+            onClick={() => handleLinkClick('partners')}
+            className={`relative transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
+              currentPage === 'partners'
                 ? onDarkBg
                   ? 'text-white'
                   : 'text-black'
@@ -148,23 +160,26 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   : 'hover:text-black'
             }`}
           >
-            Case Studies
-          </button>
-          <button
+            Partners
+            {currentPage === 'partners' && (
+              <motion.span
+                layoutId="nav-active-underline"
+                className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] rounded-full ${
+                  onDarkBg ? 'bg-white' : 'bg-black'
+                }`}
+              />
+            )}
+          </motion.button>
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => handleLinkClick('home', 'insights')}
             className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentPage === 'home'
-                ? onDarkBg
-                  ? 'hover:text-white'
-                  : 'hover:text-black'
-                : onDarkBg
-                  ? 'hover:text-white'
-                  : 'hover:text-black'
+              onDarkBg ? 'hover:text-white' : 'hover:text-black'
             }`}
           >
             Insights
-          </button>
+          </motion.button>
         </nav>
 
         {/* Zone 3: 1 primary action */}
@@ -212,7 +227,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 { label: 'Home', page: 'home' as PageRoute, section: undefined },
                 { label: 'About', page: 'home' as PageRoute, section: 'about' },
                 { label: 'Services', page: 'home' as PageRoute, section: 'services' },
-                { label: 'Case Studies', page: 'case-studies' as PageRoute, section: undefined },
+                { label: 'Partners', page: 'partners' as PageRoute, section: undefined },
                 { label: 'Insights', page: 'home' as PageRoute, section: 'insights' },
               ].map((item) => (
                 <button

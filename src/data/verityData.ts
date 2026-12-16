@@ -1,5 +1,6 @@
 export type PageRoute =
   | 'home'
+  | 'partners'
   | 'ritvam'
   | 'sutra'
   | 'dashboard'
@@ -393,9 +394,9 @@ export const ENTERPRISE_INTEGRATIONS = [
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'What is the THQ.Digital control plane?',
+    question: 'What is the Clarity2Cloud control plane?',
     answer:
-      'THQ.Digital is enterprise AI infrastructure built around three distinct, auditable pillars: Ritvam for mandatory architectural governance, Sutra for permission-aware enterprise context and entity memory, and MIRA for sovereign inference routing.',
+      'Clarity2Cloud is enterprise AI infrastructure built around three distinct, auditable pillars: Ritvam for mandatory architectural governance, Sutra for permission-aware enterprise context and entity memory, and MIRA for sovereign inference routing.',
   },
   {
     question: 'Why is Ritvam mandatory?',
@@ -410,7 +411,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'What deployment options are supported?',
     answer:
-      'THQ.Digital supports four deployment models: fully managed SaaS, isolated Private VPC inside your own cloud account, air-gapped On-Premises appliances (backed by GPUMonk factory-new hardware), and Hybrid topologies that split the control plane across environments.',
+      'Clarity2Cloud supports four deployment models: fully managed SaaS, isolated Private VPC inside your own cloud account, air-gapped On-Premises appliances (backed by GPUMonk factory-new hardware), and Hybrid topologies that split the control plane across environments.',
   },
   {
     question: 'How does pricing work?',
@@ -624,7 +625,7 @@ export const RITVAM_FAQS: FaqItem[] = [
   {
     question: 'What is Ritvam?',
     answer:
-      "Ritvam is THQ.Digital's governance plane — providing centralised control over every AI agent, model call, and automated action in your enterprise, backed by an immutable audit trail built for BFSI, legal, and regulated buyers.",
+      "Ritvam is Clarity2Cloud's governance plane — providing centralised control over every AI agent, model call, and automated action in your enterprise, backed by an immutable audit trail built for BFSI, legal, and regulated buyers.",
   },
   {
     question: 'Can an agent bypass Ritvam?',
@@ -713,7 +714,7 @@ export const SUTRA_FLOWS: SutraFlow[] = [
   {
     id: 'internal-ingestion',
     step: '01',
-    title: 'THQ.Digital Apps → Sutra',
+    title: 'Clarity2Cloud Apps → Sutra',
     mechanism: 'Internal ingestion',
     description:
       'First-party apps emit events through a versioned ingestion API. SmartRFP, PitchCraft, and ContentStudio feed Sutra directly — not via MCP.',
@@ -809,7 +810,7 @@ export const SUTRA_FAQS: FaqItem[] = [
   {
     question: 'What is Sutra?',
     answer:
-      "Sutra is THQ.Digital's context and memory layer — a single tenant-isolated substrate combining semantic retrieval, entity memory graphs, and telemetry so every agent, AI worker, and Ritvam policy operates on real enterprise context.",
+      "Sutra is Clarity2Cloud's context and memory layer — a single tenant-isolated substrate combining semantic retrieval, entity memory graphs, and telemetry so every agent, AI worker, and Ritvam policy operates on real enterprise context.",
   },
   {
     question: 'Why is it called Sutra?',
@@ -824,7 +825,7 @@ export const SUTRA_FAQS: FaqItem[] = [
   {
     question: 'Does Sutra copy data from our systems?',
     answer:
-      'No unnecessary duplication. External CRM, ERP, and ITSM systems connect via MCP federation as live queries so data remains in your source systems while Sutra queries it when an agent needs it, alongside versioned internal ingestion for first-party THQ.Digital apps.',
+      'No unnecessary duplication. External CRM, ERP, and ITSM systems connect via MCP federation as live queries so data remains in your source systems while Sutra queries it when an agent needs it, alongside versioned internal ingestion for first-party Clarity2Cloud apps.',
   },
   {
     question: 'How is sensitive data protected in Sutra?',
@@ -847,4 +848,230 @@ export const SUTRA_FAQS: FaqItem[] = [
       'Yes. Connect internal documents, SOPs, structured records, CRM, ERP, cloud platforms, and communication tools via Sutra ingestion pipelines and MCP federation.',
   },
 ];
+
+export type PartnerCategoryId =
+  | 'sovereign'
+  | 'elastic'
+  | 'defensive'
+  | 'devops';
+
+export interface PartnerCategory {
+  id: PartnerCategoryId;
+  label: string;
+  description: string;
+}
+
+export interface TrustPartner {
+  id: string;
+  name: string;
+  category: PartnerCategoryId;
+  role: string;
+  accent: string;
+}
+
+export const PARTNER_CATEGORIES: PartnerCategory[] = [
+  {
+    id: 'sovereign',
+    label: 'Sovereign Intelligence',
+    description:
+      'Foundational AI, model, and data platforms enabling compliant enterprise intelligence.',
+  },
+  {
+    id: 'elastic',
+    label: 'Elastic AI Infrastructure',
+    description:
+      'Hyperscale cloud, compute, and digital workplace platforms.',
+  },
+  {
+    id: 'defensive',
+    label: 'Defensive AI & Data Resilience',
+    description:
+      'Cloud-native, zero-trust, and enterprise security platforms.',
+  },
+  {
+    id: 'devops',
+    label: 'AI-First DevOps & Operations',
+    description:
+      'Observability, service management, and operational tooling.',
+  },
+];
+
+export const TRUST_PARTNERS: TrustPartner[] = [
+  // Sovereign Intelligence
+  {
+    id: 'nvidia',
+    name: 'NVIDIA',
+    category: 'sovereign',
+    role: 'NIM inference microservices, TensorRT-LLM & NeMo Guardrails',
+    accent: '#76B900',
+  },
+  {
+    id: 'huggingface',
+    name: 'Hugging Face',
+    category: 'sovereign',
+    role: 'Private open-weight model hub and compliant fine-tuning pipelines',
+    accent: '#FF9D00',
+  },
+  {
+    id: 'anthropic',
+    name: 'Anthropic',
+    category: 'sovereign',
+    role: 'Constitutional enterprise reasoning & governed agent workflows',
+    accent: '#D97757',
+  },
+  {
+    id: 'databricks',
+    name: 'Databricks',
+    category: 'sovereign',
+    role: 'Mosaic AI & Unity Catalog for governed lakehouse intelligence',
+    accent: '#FF3621',
+  },
+  {
+    id: 'snowflake',
+    name: 'Snowflake',
+    category: 'sovereign',
+    role: 'Cortex AI & cross-region sovereign enterprise data sharing',
+    accent: '#29B5E8',
+  },
+  {
+    id: 'mistral',
+    name: 'Mistral AI',
+    category: 'sovereign',
+    role: 'High-efficiency sovereign & VPC-deployable foundation models',
+    accent: '#F5532D',
+  },
+
+  // Elastic AI Infrastructure
+  {
+    id: 'aws',
+    name: 'AWS',
+    category: 'elastic',
+    role: 'Amazon Bedrock, SageMaker & Nitro private enclave compute',
+    accent: '#FF9900',
+  },
+  {
+    id: 'azure',
+    name: 'Azure',
+    category: 'elastic',
+    role: 'Private OpenAI endpoints, AKS GPU pools & Microsoft 365',
+    accent: '#0078D4',
+  },
+  {
+    id: 'gcp',
+    name: 'Google Cloud',
+    category: 'elastic',
+    role: 'Vertex AI, TPU/GPU clusters & BigQuery enterprise pipelines',
+    accent: '#4285F4',
+  },
+  {
+    id: 'kubernetes',
+    name: 'Kubernetes',
+    category: 'elastic',
+    role: 'Multi-cloud GPU workload scheduling & auto-scaling clusters',
+    accent: '#326CE5',
+  },
+  {
+    id: 'terraform',
+    name: 'Terraform',
+    category: 'elastic',
+    role: 'Reproducible sovereign VPC & multi-cloud infrastructure code',
+    accent: '#7B42BC',
+  },
+  {
+    id: 'gpumonk',
+    name: 'GPUMonk',
+    category: 'elastic',
+    role: 'Dedicated bare-metal GPU hardware & air-gapped GPUaaS clusters',
+    accent: '#18181B',
+  },
+
+  // Defensive AI & Data Resilience
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare',
+    category: 'defensive',
+    role: 'Zero-trust AI Gateway, edge DLP & prompt anomaly filtering',
+    accent: '#F38020',
+  },
+  {
+    id: 'crowdstrike',
+    name: 'CrowdStrike',
+    category: 'defensive',
+    role: 'Runtime workload protection & autonomous threat telemetry',
+    accent: '#E01F26',
+  },
+  {
+    id: 'okta',
+    name: 'Okta',
+    category: 'defensive',
+    role: 'Enterprise SSO, agent identity delegation & scoped RBAC',
+    accent: '#007DC1',
+  },
+  {
+    id: 'vault',
+    name: 'Vault',
+    category: 'defensive',
+    role: 'Zero-trust secrets management, KMS & cryptographic isolation',
+    accent: '#111111',
+  },
+  {
+    id: 'wiz',
+    name: 'Wiz',
+    category: 'defensive',
+    role: 'AI Security Posture Management (AI-SPM) & cloud risk graph',
+    accent: '#2B6AFF',
+  },
+  {
+    id: 'ritvam',
+    name: 'Ritvam',
+    category: 'defensive',
+    role: 'Non-bypassable AI governance chokepoint & immutable audit ledger',
+    accent: '#059669',
+  },
+
+  // AI-First DevOps & Operations
+  {
+    id: 'datadog',
+    name: 'Datadog',
+    category: 'devops',
+    role: 'LLM observability, token cost tracking & drift detection',
+    accent: '#632CA6',
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    category: 'devops',
+    role: 'Automated evaluation pipelines & CI/CD release governance',
+    accent: '#181717',
+  },
+  {
+    id: 'servicenow',
+    name: 'ServiceNow',
+    category: 'devops',
+    role: 'ITSM automation, incident routing & change approvals',
+    accent: '#62D84E',
+  },
+  {
+    id: 'jira',
+    name: 'Jira',
+    category: 'devops',
+    role: 'Engineering backlog orchestration & audit-linked workflows',
+    accent: '#0052CC',
+  },
+  {
+    id: 'grafana',
+    name: 'Grafana',
+    category: 'devops',
+    role: 'GPU utilization dashboards & latency SLO alerting',
+    accent: '#F46800',
+  },
+  {
+    id: 'slack',
+    name: 'Slack',
+    category: 'devops',
+    role: 'Human-in-the-loop escalations & real-time operational approvals',
+    accent: '#E01E5A',
+  },
+];
+
 

@@ -30,7 +30,7 @@ export function ControlPlaneScreen({
       <aside className="relative w-[178px] shrink-0 border-r border-white/[0.08] bg-[#0a0c0e] p-3 flex flex-col">
         <div className="mb-5 flex items-center gap-2 px-1.5 pt-1">
           <ThqMark className="w-5 h-5" />
-          <span className="font-display text-[13px] font-semibold text-white">THQ.Digital</span>
+          <span className="font-display text-[13px] font-semibold text-white">Clarity2Cloud</span>
         </div>
 
         <p className="mb-2 px-2 text-[10px] font-mono uppercase tracking-[0.12em] text-[#8a919c]">

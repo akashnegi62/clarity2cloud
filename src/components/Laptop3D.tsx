@@ -195,7 +195,7 @@ export function Laptop3D({ open, rx, ry, children, className = '' }: Laptop3DPro
             </div>
             {/* Bottom bezel wordmark */}
             <div className="absolute bottom-[6px] left-1/2 -translate-x-1/2 text-[9px] font-mono tracking-[0.18em] text-zinc-500 uppercase">
-              THQ.Digital
+              Clarity2Cloud
             </div>
           </div>
         </motion.div>

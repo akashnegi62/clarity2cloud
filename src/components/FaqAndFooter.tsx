@@ -27,7 +27,7 @@ export function FaqSection() {
             <p className="eyebrow text-zinc-500">Frequently Asked Questions</p>
             <AnimatedText
               as="h2"
-              lines={[{ text: 'Everything you need to know about the THQ.Digital platform.' }]}
+              lines={[{ text: 'Everything you need to know about the Clarity2Cloud platform.' }]}
               className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
             />
           </Reveal>
@@ -69,7 +69,7 @@ export function FaqSection() {
                         transition={{ duration: 0.25, ease: VERITY_EASE }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-5 pr-8 text-sm sm:text-base leading-relaxed text-zinc-600">
+                        <p className="pb-5 pr-8 text-base sm:text-[17px] leading-relaxed text-zinc-600">
                           {faq.answer}
                         </p>
                       </motion.div>
@@ -99,7 +99,7 @@ export function BottomCta({ onNavigate }: FaqAndFooterProps) {
             lines={[{ text: 'Ready to move beyond AI experimentation?' }]}
             className="display mx-auto mt-3 max-w-3xl text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.06] text-white [text-wrap:balance]"
           />
-          <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-300">
+          <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-zinc-300 leading-relaxed">
             Get a tailored architecture brief — governance, context, and sovereign inference mapped
             to your environment.
           </p>
@@ -112,14 +112,14 @@ export function BottomCta({ onNavigate }: FaqAndFooterProps) {
               Request Architecture Brief
             </RollingButton>
             <motion.a
-              href="mailto:support@thq.digital"
+              href="mailto:support@clarity2cloud.com"
               whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.015 }}
               whileTap={prefersReduced ? undefined : { y: 0, scale: 0.975 }}
               transition={VERITY_SPRING}
               className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white hover:border-white/50 hover:bg-zinc-900 transition-colors min-h-[42px]"
             >
               <Mail className="w-4 h-4 text-white transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
-              Email support@thq.digital
+              Email support@clarity2cloud.com
             </motion.a>
           </div>
         </Reveal>
@@ -141,10 +141,10 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
               className="inline-flex items-center text-white cursor-pointer"
             >
               <span className="font-display text-lg font-semibold tracking-tight">
-                THQ.Digital
+                Clarity2Cloud
               </span>
             </button>
-            <p className="max-w-xs text-sm leading-relaxed text-zinc-400">
+            <p className="max-w-xs text-base leading-relaxed text-zinc-400">
               The enterprise AI control plane for regulated industries.
             </p>
             <div className="pt-2 text-xs text-zinc-500">
@@ -235,6 +235,15 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
                     GPU Monk
                   </button>
                 </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('partners')}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Partners
+                  </button>
+                </li>
               </ul>
 
               <h3 className="font-display font-semibold text-white mt-7 mb-4">Resources</h3>
@@ -292,10 +301,10 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
                 </li>
                 <li>
                   <a
-                    href="mailto:support@thq.digital"
+                    href="mailto:support@clarity2cloud.com"
                     className="hover:text-white transition-colors"
                   >
-                    support@thq.digital
+                    support@clarity2cloud.com
                   </a>
                 </li>
                 <li>
@@ -331,8 +340,8 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>© 2026 THQ.Digital. All rights reserved.</p>
-          <p>Built by Clarity2Cloud Technology</p>
+          <p>© 2026 Clarity2Cloud. All rights reserved.</p>
+          <p>Clarity2Cloud Technology Pvt. Ltd.</p>
         </div>
       </div>
     </footer>

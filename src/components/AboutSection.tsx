@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
   ArrowRight,
@@ -11,46 +12,70 @@ import {
 import { PageRoute } from '../data/verityData';
 import {
   AnimatedIconBadge,
+  AnimatedText,
   BlackWaveBackdrop,
   InteractiveCard,
   Reveal,
+  VERITY_EASE,
+  VERITY_SPRING,
 } from './MotionPrimitives';
 
 interface AboutSectionProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
 }
 
-const EXECUTION_GAPS = [
+const REALITY_ITEMS = [
   {
-    num: '01',
-    realityTitle: 'Disconnected stacks',
-    realityDesc:
-      'Cloud, data, and AI initiatives live in silos — slowing decisions and compounding cost.',
-    approachTitle: 'Strategic clarity',
-    approachDesc:
+    id: 'stacks',
+    pairIndex: 0,
+    title: 'Disconnected stacks',
+    detail: 'Cloud, data, and AI initiatives live in silos',
+    tag: 'Siloed',
+    offsetClass: 'sm:ml-10 lg:ml-14',
+  },
+  {
+    id: 'investment',
+    pairIndex: 1,
+    title: 'Unproven AI investment',
+    detail: 'Pilots multiply without a scalable path to ROI',
+    tag: 'No ROI',
+    offsetClass: 'sm:mr-8 lg:mr-10',
+  },
+  {
+    id: 'drag',
+    pairIndex: 2,
+    title: 'Operational drag',
+    detail: 'Manual workflows and brittle integrations slow delivery',
+    tag: 'Fragile',
+    offsetClass: 'sm:-ml-4 lg:-ml-6',
+  },
+];
+
+const APPROACH_ITEMS = [
+  {
+    id: 'clarity',
+    title: 'Strategic clarity',
+    description:
       'A pragmatic AI roadmap aligned to ROI, infrastructure reality, and enterprise risk tolerance.',
   },
   {
-    num: '02',
-    realityTitle: 'Unproven AI investment',
-    realityDesc:
-      'Pilots multiply, ROI does not. Enterprises lack a scalable path from experiment to production.',
-    approachTitle: 'Production architecture',
-    approachDesc:
+    id: 'architecture',
+    title: 'Production architecture',
+    description:
       'Resilient cloud, data, and DevOps foundations engineered for real workloads, not pilot demonstrations.',
   },
   {
-    num: '03',
-    realityTitle: 'Operational drag',
-    realityDesc:
-      'Manual workflows and brittle integrations cap the velocity of every transformation program.',
-    approachTitle: 'Continuous compounding',
-    approachDesc:
+    id: 'compounding',
+    title: 'Continuous compounding',
+    description:
       'Iterative delivery practices that embed AI governance, security, and cost efficiency into daily operations.',
   },
 ];
 
 export function AboutSection({ onNavigate }: AboutSectionProps) {
+  const [activePair, setActivePair] = useState<number>(0);
+  const prefersReduced = useReducedMotion();
+
   const handleSisterBrandClick = (brand: 'ritvam' | 'gpumonk', url: string) => {
     if (brand === 'ritvam') {
       onNavigate('ritvam');
@@ -69,10 +94,15 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
             {/* Left Column: Firm Identity & Scope */}
             <Reveal className="lg:col-span-5 text-left">
               <p className="eyebrow text-black">About Clarity2Cloud</p>
-              <h2 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.1] text-black">
-                Enterprise AI consulting built for production.
-              </h2>
-              <p className="mt-5 text-base sm:text-lg leading-relaxed text-black/85">
+              <AnimatedText
+                as="h2"
+                lines={[
+                  { text: 'Enterprise AI consulting' },
+                  { text: 'built for production.' },
+                ]}
+                className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.1] text-black"
+              />
+              <p className="mt-5 text-lg sm:text-[1.2rem] leading-relaxed text-black/85">
                 Clarity2Cloud Technology Pvt Ltd is an AI consulting firm headquartered in India. We help
                 organizations plan, architect, and operationalize artificial intelligence across cloud,
                 data, and security environments — engineered to make AI practical, measurable, and
@@ -81,8 +111,8 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
             </Reveal>
 
             {/* Right Column: Mission Definition Card */}
-            <Reveal delay={0.08} className="lg:col-span-7">
-              <div className="rounded-3xl border border-black/15 bg-zinc-50 p-7 sm:p-9 flex flex-col justify-between">
+            <Reveal delay={0.08} className="lg:col-span-7 flex">
+              <InteractiveCard className="rounded-3xl border border-black/15 bg-zinc-50 p-7 sm:p-9 hover:border-black/40 hover:shadow-[0_20px_48px_-28px_rgba(0,0,0,0.12)] transition-colors flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-black" />
@@ -93,7 +123,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                   <h3 className="display mt-3 text-xl sm:text-2xl font-semibold text-black leading-snug">
                     What is Clarity2Cloud?
                   </h3>
-                  <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-zinc-700">
+                  <p className="mt-3.5 text-base sm:text-[17px] leading-relaxed text-zinc-700">
                     Clarity2Cloud Technology Pvt Ltd is an enterprise AI consulting practice that helps
                     organizations move from isolated experiments to production AI systems. Our teams
                     advise on and deliver Sovereign Intelligence, Elastic Infrastructure, Defensive AI,
@@ -112,93 +142,235 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                       'Elastic Infrastructure',
                       'Defensive AI',
                       'AI First DevOps',
-                    ].map((pillar) => (
-                      <span
+                    ].map((pillar, idx) => (
+                      <motion.span
                         key={pillar}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-3.5 py-1.5 text-xs font-medium text-black shadow-xs"
+                        initial={prefersReduced ? false : { opacity: 0, y: 10, scale: 0.94 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, amount: 'some' }}
+                        transition={{ duration: 0.4, delay: 0.12 + idx * 0.055, ease: VERITY_EASE }}
+                        whileHover={prefersReduced ? undefined : { y: -2, scale: 1.04 }}
+                        whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-3.5 py-1.5 text-xs font-medium text-black shadow-xs hover:border-black/40 transition-colors cursor-default"
                       >
                         <span className="h-1.5 w-1.5 rounded-full bg-black" />
                         {pillar}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
                 </div>
-              </div>
+              </InteractiveCard>
             </Reveal>
           </div>
 
-          {/* The Reality & Our Approach: Execution Gap Resolution Framework */}
+          {/* The Reality & Our Approach: Split Dark vs. Vibrant Contrast Framework */}
           <div className="mt-20">
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-black/10">
                 <div className="text-left">
                   <p className="eyebrow text-black">The AI Execution Gap</p>
-                  <h3 className="display mt-2 text-2xl sm:text-3xl font-semibold text-black">
-                    The gap between AI ambition and execution.
-                  </h3>
+                  <AnimatedText
+                    as="h3"
+                    lines={[{ text: 'From isolated AI experiments to production scale.' }]}
+                    className="display mt-2 text-2xl sm:text-3xl font-semibold text-black"
+                  />
                 </div>
-                <p className="text-sm text-zinc-600 max-w-md text-left md:text-right">
-                  How our consulting methodology systematically closes the gap between isolated pilots and
-                  production scale.
+                <p className="text-base text-zinc-600 max-w-md text-left md:text-right leading-relaxed">
+                  Hover any challenge on the left to see how our consulting methodology closes the
+                  execution gap.
                 </p>
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {EXECUTION_GAPS.map((gap, idx) => (
-                <Reveal key={gap.num} delay={idx * 0.08} className="flex">
-                  <InteractiveCard className="w-full rounded-3xl border border-black/15 bg-white p-7 sm:p-8 hover:border-black/40 hover:shadow-[0_20px_48px_-28px_rgba(0,0,0,0.12)] transition-colors flex flex-col justify-between text-left">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 pb-4 border-b border-black/10">
-                        <span className="font-mono text-xs font-semibold text-black">
-                          Execution Vector {gap.num}
-                        </span>
-                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-black/5 text-black font-medium">
-                          Friction → Solution
-                        </span>
-                      </div>
+            <Reveal delay={0.06}>
+              <div className="grid grid-cols-1 lg:grid-cols-2 rounded-3xl overflow-hidden border border-black/15 shadow-[0_28px_64px_-32px_rgba(0,0,0,0.16)]">
+                {/* Left Panel: The Reality (Solid Black + 3 Staggered Dashed Cards) */}
+                <div className="relative overflow-hidden bg-black text-white px-6 py-12 sm:px-10 sm:py-14 flex flex-col justify-between">
+                  {/* Centered Reality Heading */}
+                  <div className="relative z-10 text-center max-w-md mx-auto">
+                    <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-semibold">
+                      <AlertCircle className="w-3.5 h-3.5 text-[#f8f8f8] shrink-0" />
+                      <span className="text-[#f4f4f4]">The Reality</span>
+                    </div>
+                    <h4 className="display mt-2.5 text-2xl sm:text-[1.95rem] font-semibold tracking-tight leading-[1.15] text-white [text-wrap:balance]">
+                      The gap between AI ambition and execution.
+                    </h4>
+                  </div>
 
-                      {/* The Reality */}
-                      <div className="mt-5">
-                        <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-500 font-medium">
-                          <AlertCircle className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-                          <span>The Reality</span>
+                  {/* Staggered Dashed Reality Stack */}
+                  <div className="relative z-10 my-auto pt-10 pb-2 flex flex-col gap-4">
+                    {REALITY_ITEMS.map((item, idx) => {
+                      const isActive = activePair === item.pairIndex;
+                      return (
+                        <motion.button
+                          key={item.id}
+                          type="button"
+                          initial={prefersReduced ? false : { opacity: 0, x: -18 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true, amount: 'some' }}
+                          transition={{ duration: 0.45, delay: 0.08 + idx * 0.07, ease: VERITY_EASE }}
+                          whileHover={prefersReduced ? undefined : { x: 6 }}
+                          whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                          onMouseEnter={() => setActivePair(item.pairIndex)}
+                          onFocus={() => setActivePair(item.pairIndex)}
+                          onClick={() => setActivePair(item.pairIndex)}
+                          className={`group flex items-center justify-between gap-3 rounded-xl border border-dashed px-4 py-3.5 text-left transition-colors duration-200 cursor-pointer ${
+                            item.offsetClass
+                          } ${
+                            isActive
+                              ? 'border-white/85 bg-zinc-900 shadow-[0_12px_28px_-14px_rgba(255,255,255,0.16)]'
+                              : 'border-white/20 bg-zinc-950 hover:border-white/80'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <motion.span
+                              animate={
+                                !prefersReduced && isActive ? { scale: [1, 1.18, 1] } : { scale: 1 }
+                              }
+                              transition={{ duration: 0.35 }}
+                              className="flex shrink-0 items-center justify-center"
+                            >
+                              <AlertCircle className="w-4 h-4 text-[#9f9fa9]" />
+                            </motion.span>
+                            <div className="min-w-0">
+                              <p className="text-base font-medium text-white truncate">
+                                {item.title}
+                              </p>
+                              <p className="text-sm text-zinc-400 truncate">{item.detail}</p>
+                            </div>
+                          </div>
+                          <span className="font-mono text-[11px] text-zinc-400 shrink-0 tnum">
+                            {item.tag}
+                          </span>
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Right Panel: Our Approach (Consistent Cool Grey + Dotted Horizon + Active Single Approach Card) */}
+                <div className="relative overflow-hidden bg-zinc-100 text-black px-6 py-12 sm:px-10 sm:py-14 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-black/10">
+                  {/* Centered Approach Heading */}
+                  <div className="relative z-10 text-center max-w-md mx-auto">
+                    <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#000000] font-semibold">
+                      <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#000000] bg-[#F2F2F3] text-[#000000]">
+                        <Check className="w-2.5 h-2.5 text-[#000000] shrink-0" />
+                      </span>
+                      <span className="text-[#000000]">Our Approach</span>
+                    </div>
+                    <h4 className="display mt-2.5 text-2xl sm:text-[1.95rem] font-semibold tracking-tight leading-[1.15] text-black [text-wrap:balance]">
+                      How we close the AI execution gap.
+                    </h4>
+                  </div>
+
+                  {/* Dotted Horizon Baseline + Active Approach Card */}
+                  <div className="relative z-10 my-auto pt-10 pb-2 flex flex-col items-center justify-center">
+                    <div className="relative w-full flex items-center justify-center">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-[-2.5rem] top-1/2 -translate-y-1/2 border-t-2 border-dotted border-black/15"
+                      />
+
+                      <div className="relative z-10 w-full max-w-md grid">
+                        {APPROACH_ITEMS.map((item, idx) => (
+                          <div
+                            key={`sizer-${item.id}`}
+                            aria-hidden="true"
+                            className="col-start-1 row-start-1 invisible pointer-events-none rounded-2xl border border-transparent p-6 sm:p-7 text-left"
+                          >
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="inline-flex items-center gap-2.5 shrink-0">
+                                <span className="h-7 w-7 shrink-0" />
+                                <span className="font-mono text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
+                                  0{idx + 1} · Resolution
+                                </span>
+                              </div>
+                              <span className="text-xs font-medium truncate">
+                                {REALITY_ITEMS[idx]?.title}
+                              </span>
+                            </div>
+
+                            <h5 className="display mt-5 text-xl sm:text-2xl font-semibold leading-snug">
+                              {item.title}
+                            </h5>
+                            <p className="mt-2.5 text-base sm:text-[17px] leading-relaxed">
+                              {item.description}
+                            </p>
+                          </div>
+                        ))}
+
+                        <div className="col-start-1 row-start-1 flex">
+                          <AnimatePresence mode="wait">
+                            <motion.div
+                              key={APPROACH_ITEMS[activePair].id}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -8 }}
+                              transition={{ duration: 0.2, ease: VERITY_EASE }}
+                              className="w-full h-full flex flex-col justify-between rounded-2xl border border-black/15 bg-white/95 p-6 sm:p-7 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.16)] backdrop-blur-xs text-left"
+                            >
+                              <div className="flex items-center justify-between gap-3">
+                                <div className="inline-flex items-center gap-2.5 shrink-0">
+                                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-0 border-[#f7f7f7] bg-[#ffffff]">
+                                    <Check className="w-4 h-4 text-[#000000] shrink-0" />
+                                  </span>
+                                  <span className="font-mono text-xs uppercase tracking-wider text-[#000000] font-semibold whitespace-nowrap">
+                                    0{activePair + 1} · Resolution
+                                  </span>
+                                </div>
+                                <span className="text-xs text-zinc-500 font-medium truncate">
+                                  {REALITY_ITEMS[activePair]?.title}
+                                </span>
+                              </div>
+
+                              <div>
+                                <h5 className="display mt-5 text-xl sm:text-2xl font-semibold text-black leading-snug">
+                                  {APPROACH_ITEMS[activePair].title}
+                                </h5>
+                                <p className="mt-2.5 text-base sm:text-[17px] leading-relaxed text-zinc-600">
+                                  {APPROACH_ITEMS[activePair].description}
+                                </p>
+                              </div>
+                            </motion.div>
+                          </AnimatePresence>
                         </div>
-                        <h4 className="display mt-2 text-lg font-semibold text-black">
-                          {gap.realityTitle}
-                        </h4>
-                        <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                          {gap.realityDesc}
-                        </p>
-                      </div>
-
-                      {/* Engineered Transition Divider */}
-                      <div className="my-5 flex items-center gap-3">
-                        <div className="h-px flex-1 bg-black/10" />
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-black font-semibold bg-zinc-100 px-2 py-0.5 rounded">
-                          How We Close It
-                        </span>
-                        <div className="h-px flex-1 bg-black/10" />
-                      </div>
-
-                      {/* Our Approach */}
-                      <div>
-                        <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-black font-semibold">
-                          <Check className="w-3.5 h-3.5 text-black shrink-0" />
-                          <span>Our Approach</span>
-                        </div>
-                        <h4 className="display mt-2 text-lg font-semibold text-black">
-                          {gap.approachTitle}
-                        </h4>
-                        <p className="mt-2 text-sm leading-relaxed text-black">
-                          {gap.approachDesc}
-                        </p>
                       </div>
                     </div>
-                  </InteractiveCard>
-                </Reveal>
-              ))}
-            </div>
+
+                    {/* Interactive Step Indicator Controls */}
+                    <div className="mt-6 flex items-center gap-2">
+                      {APPROACH_ITEMS.map((item, idx) => {
+                        const isCurrent = activePair === idx;
+                        return (
+                          <motion.button
+                            key={item.id}
+                            type="button"
+                            whileHover={prefersReduced ? undefined : { y: -1 }}
+                            whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+                            onClick={() => setActivePair(idx)}
+                            onMouseEnter={() => setActivePair(idx)}
+                            className={`relative px-3.5 py-1.5 rounded-lg font-mono text-xs transition-colors cursor-pointer ${
+                              isCurrent
+                                ? 'text-white font-semibold'
+                                : 'bg-white/80 text-zinc-600 border border-black/10 hover:border-black/30 hover:text-black'
+                            }`}
+                          >
+                            {isCurrent && (
+                              <motion.span
+                                layoutId="approach-step-pill"
+                                transition={VERITY_SPRING}
+                                className="absolute inset-0 rounded-lg bg-black"
+                              />
+                            )}
+                            <span className="relative z-10">0{idx + 1}</span>
+                          </motion.button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -211,10 +383,12 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/15">
               <div className="max-w-2xl text-left">
                 <p className="eyebrow text-white">Our Companies</p>
-                <h3 className="display mt-2 text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
-                  Specialised software &amp; infrastructure for enterprise AI.
-                </h3>
-                <p className="mt-3 text-base text-zinc-300 leading-relaxed">
+                <AnimatedText
+                  as="h3"
+                  lines={[{ text: 'Specialised software & infrastructure for enterprise AI.' }]}
+                  className="display mt-2 text-2xl sm:text-3xl lg:text-4xl font-semibold text-white"
+                />
+                <p className="mt-3 text-base sm:text-lg text-zinc-300 leading-relaxed">
                   Alongside our consulting practice, our sister companies provide specialized software and
                   infrastructure for enterprise AI:
                 </p>
@@ -243,7 +417,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                     </span>
                   </div>
                   <h3 className="display mt-6 text-2xl font-semibold text-white">Ritvam</h3>
-                  <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+                  <p className="mt-3 text-base sm:text-[17px] leading-relaxed text-zinc-300">
                     A sovereign AI control plane built by Clarity2Cloud Inc. for enterprise AI
                     governance, inference, and deployment.
                   </p>
@@ -271,7 +445,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                     </span>
                   </div>
                   <h3 className="display mt-6 text-2xl font-semibold text-white">GPUMonk</h3>
-                  <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-zinc-300">
+                  <p className="mt-3 text-base sm:text-[17px] leading-relaxed text-zinc-300">
                     Dedicated AI infrastructure providing enterprise GPU hardware supply and
                     GPU-as-a-Service (GPUaaS).
                   </p>

@@ -49,8 +49,8 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
           <h2 className="display mt-3 text-2xl sm:text-3xl font-semibold leading-[1.08] text-black [text-wrap:balance]">
             {selectedPost.title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-black">{selectedPost.excerpt}</p>
-          <div className="mt-8 pt-6 border-t border-black/15 space-y-5 text-sm sm:text-base leading-relaxed text-black">
+          <p className="mt-4 text-lg leading-relaxed text-black">{selectedPost.excerpt}</p>
+          <div className="mt-8 pt-6 border-t border-black/15 space-y-5 text-base sm:text-[17px] leading-relaxed text-black">
             {selectedPost.paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
@@ -64,29 +64,44 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
     <section id="insights" className="py-20 sm:py-28 bg-white text-black border-t border-black/10">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow text-black">Insights &amp; Perspectives</p>
-            <AnimatedText
-              as="h2"
-              immediate
-              lines={[{ text: 'Practical guidance for enterprise AI adoption.' }]}
-              className="display mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-black [text-wrap:balance]"
-            />
-            <p className="mt-4 text-base sm:text-lg text-black leading-relaxed">
-              Frameworks, architecture guides, and strategic perspectives on AI readiness, cloud
-              economics, and data sovereignty — written by our consulting practitioners.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-14 border-b border-black/10 text-left">
+            <div className="lg:col-span-7">
+              <p className="eyebrow text-black">Insights &amp; Perspectives</p>
+              <AnimatedText
+                as="h2"
+                immediate
+                lines={[
+                  { text: 'Practical guidance for' },
+                  { text: 'enterprise AI adoption.' },
+                ]}
+                className="display mt-3 text-3xl sm:text-4xl lg:text-[2.95rem] font-semibold leading-[1.06] text-black [text-wrap:balance]"
+              />
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col items-start gap-4">
+              <p className="text-lg sm:text-[1.2rem] text-zinc-700 leading-relaxed">
+                Frameworks, architecture guides, and strategic perspectives on AI readiness, cloud
+                economics, and data sovereignty — written by our consulting practitioners.
+              </p>
+            </div>
           </div>
         </Reveal>
 
         {/* Featured Insights */}
-        <div className="mt-14">
+        <div className="mt-16">
           <Reveal>
-            <div className="mx-auto max-w-3xl text-center mb-10">
-              <p className="eyebrow text-black">Featured Insights</p>
-              <h3 className="display text-2xl sm:text-3xl font-semibold text-black">
-                Publish only completed articles with real dates &amp; author names
-              </h3>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-black/10 text-left">
+              <div>
+                <p className="eyebrow text-black">Featured Insights</p>
+                <AnimatedText
+                  as="h3"
+                  lines={[{ text: 'Field guides, architecture briefs & compliance frameworks.' }]}
+                  className="display mt-2 text-2xl sm:text-3xl font-semibold text-black"
+                />
+              </div>
+              <p className="text-base text-zinc-600 max-w-sm text-left md:text-right leading-relaxed">
+                Actionable blueprints authored by our engineering and advisory teams.
+              </p>
             </div>
           </Reveal>
 
@@ -106,12 +121,13 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
                     <h4 className="display mt-4 text-xl font-semibold text-black [text-wrap:balance]">
                       {post.title}
                     </h4>
-                    <p className="mt-3 text-sm leading-relaxed text-black">{post.excerpt}</p>
+                    <p className="mt-3 text-base leading-relaxed text-black">{post.excerpt}</p>
                   </div>
                   <div className="mt-7 pt-5 border-t border-black/15 flex items-center justify-between text-sm font-medium text-black">
                     <span className="font-mono text-xs">By Consulting Practice</span>
-                    <span className="inline-flex items-center gap-1.5 hover:underline">
-                      Read Guide <ArrowRight className="w-4 h-4" />
+                    <span className="inline-flex items-center gap-1.5 group-hover:underline">
+                      Read Guide{' '}
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </span>
                   </div>
                 </InteractiveCard>
@@ -125,9 +141,11 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <Reveal className="lg:col-span-5">
               <p className="eyebrow text-black">Frequently Asked Questions</p>
-              <h3 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.08] text-black [text-wrap:balance]">
-                AEO Answer Section — paired with FAQPage JSON-LD
-              </h3>
+              <AnimatedText
+                as="h3"
+                lines={[{ text: 'AEO Answer Section — paired with FAQPage JSON-LD' }]}
+                className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
+              />
             </Reveal>
 
             <div className="lg:col-span-7 divide-y divide-black/15 border-y border-black/15">
@@ -135,9 +153,11 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
                 const isOpen = openFaq === idx;
                 return (
                   <div key={faq.question}>
-                    <button
+                    <motion.button
                       type="button"
                       aria-expanded={isOpen}
+                      whileHover={prefersReduced ? undefined : { x: 3 }}
+                      transition={VERITY_SPRING}
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       className="flex w-full items-center justify-between gap-4 py-5 text-left cursor-pointer group"
                     >
@@ -157,7 +177,7 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
                       >
                         <Plus className="w-4 h-4" />
                       </motion.span>
-                    </button>
+                    </motion.button>
                     <AnimatePresence initial={false}>
                       {isOpen && (
                         <motion.div
@@ -167,7 +187,7 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
                           transition={{ duration: 0.25, ease: VERITY_EASE }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-5 pr-8 text-sm sm:text-base leading-relaxed text-black">
+                          <p className="pb-5 pr-8 text-base sm:text-[17px] leading-relaxed text-black">
                             {faq.answer}
                           </p>
                         </motion.div>
@@ -193,10 +213,12 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
           </div>
           <div className="relative z-10">
             <Reveal>
-              <h3 className="display text-3xl sm:text-4xl font-semibold text-white">
-                Planning an enterprise AI initiative?
-              </h3>
-            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-white leading-relaxed">
+              <AnimatedText
+                as="h3"
+                lines={[{ text: 'Planning an enterprise AI initiative?' }]}
+                className="display text-3xl sm:text-4xl font-semibold text-white"
+              />
+            <p className="mx-auto mt-4 max-w-2xl text-lg sm:text-[1.2rem] text-white leading-relaxed">
               Our consulting team helps organizations assess AI readiness, design compliant cloud and
               data architectures, and operationalize AI in production. (Need hardware sizing or GPU
               capacity? Explore infrastructure tools at GPUMonk.)
@@ -252,10 +274,10 @@ export function BriefRequestPage({ onNavigate }: BlogPageProps) {
           <h1 className="display mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-black [text-wrap:balance]">
             Request a tailored architecture brief.
           </h1>
-          <p className="mt-4 text-base text-black">
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-black">
             Governance, context, and sovereign inference mapped to your environment — or email{' '}
-            <a href="mailto:support@thq.digital" className="text-black font-semibold underline hover:text-zinc-700">
-              support@thq.digital
+            <a href="mailto:support@clarity2cloud.com" className="text-black font-semibold underline hover:text-zinc-700">
+              support@clarity2cloud.com
             </a>
             .
           </p>
@@ -393,7 +415,7 @@ export function ChangelogPage({ onNavigate }: BlogPageProps) {
             <h1 className="display mt-3 text-4xl sm:text-5xl font-semibold text-black [text-wrap:balance]">
               Control plane releases
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-black">
+            <p className="mt-4 text-lg sm:text-[1.2rem] text-black leading-relaxed">
               Updates across Ritvam, Sutra, MIRA, and our open-source agent suite.
             </p>
           </Reveal>
@@ -413,7 +435,7 @@ export function ChangelogPage({ onNavigate }: BlogPageProps) {
                     <h3 className="display text-lg font-semibold text-black">
                       {entry.headline}
                     </h3>
-                    <p className="mt-2 text-sm sm:text-base leading-relaxed text-black">
+                    <p className="mt-2 text-base sm:text-[17px] leading-relaxed text-black">
                       {entry.summary}
                     </p>
                     <ul className="mt-5 space-y-2.5">
@@ -486,7 +508,7 @@ export function DashboardPage({ onNavigate }: BlogPageProps) {
             <h1 className="display mt-3 text-3xl sm:text-4xl font-semibold text-black">
               Clarity2Cloud Control Plane Dashboard
             </h1>
-            <p className="mt-1 text-sm text-black">
+            <p className="mt-1 text-base text-black leading-relaxed">
               Live architectural overview across Ritvam governance, Sutra context, and MIRA routing.
             </p>
           </div>
@@ -604,7 +626,7 @@ export function DocsOrCasesPage({
           <h1 className="display mt-6 text-3xl sm:text-5xl font-semibold text-black">
             {type === 'docs' ? 'Documentation & Open-Source Agents' : 'Regulated Case Studies'}
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-black">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-black">
             {type === 'docs'
               ? 'Reference blueprints for deploying Ritvam, Sutra, MIRA, and our 5 open-source agents.'
               : 'How banking, insurance, and enterprise IT teams pass infosec review with Clarity2Cloud.'}
@@ -624,7 +646,7 @@ export function DocsOrCasesPage({
                       <h2 className="display mt-2 text-xl font-semibold text-black">
                         {agent.name}
                       </h2>
-                      <p className="mt-2 text-sm text-black">{agent.description}</p>
+                      <p className="mt-2 text-base leading-relaxed text-black">{agent.description}</p>
                     </div>
                     <p className="mt-5 pt-4 border-t border-black/15 text-xs text-black flex items-center gap-2">
                       <ShieldCheck className="w-3.5 h-3.5 text-black shrink-0" />
@@ -662,7 +684,7 @@ export function DocsOrCasesPage({
                     <h2 className="display mt-3 text-xl font-semibold text-black">
                       {cs.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-black">{cs.summary}</p>
+                    <p className="mt-3 text-base leading-relaxed text-black">{cs.summary}</p>
                   </div>
                 ))}
           </div>
@@ -690,7 +712,7 @@ export function LegalPage({
         <h1 className="display text-3xl sm:text-4xl font-semibold text-black">
           {titles[type]}
         </h1>
-        <p className="mt-4 text-sm text-black leading-relaxed">
+        <p className="mt-4 text-base text-black leading-relaxed">
           Clarity2Cloud Technology Pvt Ltd operates with strict adherence to data protection, client confidentiality, and fair contracting standards. For specific legal inquiries, contact legal@clarity2cloud.com.
         </p>
       </div>

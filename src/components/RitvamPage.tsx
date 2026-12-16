@@ -122,7 +122,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
               transition={{ duration: 0.55, delay: 0.12, ease: VERITY_EASE }}
               className="mx-auto mt-6 max-w-2xl text-base sm:text-[19px] leading-relaxed text-white"
             >
-              Ritvam is THQ.Digital&apos;s governance plane — centralised control over every AI
+              Ritvam is Clarity2Cloud&apos;s governance plane — centralised control over every AI
               agent, model call, and automated action in your enterprise, with the audit trail to
               prove it.
             </motion.p>
@@ -422,7 +422,7 @@ export function RitvamPage({ onNavigate }: RitvamPageProps) {
               <p className="eyebrow text-black">Frequently Asked Questions</p>
               <AnimatedText
                 as="h2"
-                lines={[{ text: 'Everything you need to know about the THQ.Digital platform.' }]}
+                lines={[{ text: 'Everything you need to know about the Clarity2Cloud platform.' }]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
               />
             </Reveal>

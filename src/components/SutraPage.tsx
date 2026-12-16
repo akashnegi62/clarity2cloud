@@ -149,7 +149,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
               transition={{ duration: 0.55, delay: 0.12, ease: VERITY_EASE }}
               className="mx-auto mt-6 max-w-2xl text-base sm:text-[19px] leading-relaxed text-white"
             >
-              Sutra is THQ.Digital&apos;s context and memory layer — the substrate every agent, AI
+              Sutra is Clarity2Cloud&apos;s context and memory layer — the substrate every agent, AI
               worker, and Ritvam reads from to act on real enterprise context, not generic model
               assumptions.
             </motion.p>
@@ -586,7 +586,7 @@ export function SutraPage({ onNavigate }: SutraPageProps) {
               <p className="eyebrow text-black">Frequently Asked Questions</p>
               <AnimatedText
                 as="h2"
-                lines={[{ text: 'Everything you need to know about the THQ.Digital platform.' }]}
+                lines={[{ text: 'Everything you need to know about the Clarity2Cloud platform.' }]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
               />
             </Reveal>

@@ -104,9 +104,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           />
 
           <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: VERITY_EASE }}
+            initial={prefersReduced ? false : { opacity: 0, y: 18, filter: 'blur(4px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.6, delay: 0.14, ease: VERITY_EASE }}
             className="mx-auto mt-7 max-w-3xl text-lg sm:text-[22px] leading-relaxed text-white"
           >
             We are the enterprise AI consulting firm — helping organizations plan, architect, and
@@ -114,9 +114,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           </motion.p>
 
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.18, ease: VERITY_EASE }}
+            initial={prefersReduced ? false : { opacity: 0, y: 16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.22, ease: VERITY_EASE }}
             className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
           >
             <RollingButton
@@ -137,17 +137,23 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* Responsive horizontal row of four clickable heading capsules matching RollingButton */}
+        {/* Responsive horizontal row of four clickable heading capsules with staggered reveal */}
         <div className="mt-10 sm:mt-14 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
-          {HEADING_BOXES.map((title) => (
-            <RollingButton
+          {HEADING_BOXES.map((title, idx) => (
+            <motion.div
               key={title}
-              variant="secondary-dark"
-              onClick={handleScrollToServices}
-              className="!text-[15px] sm:!text-base !px-6 !py-3 !min-h-[48px]"
+              initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.48, delay: 0.3 + idx * 0.065, ease: VERITY_EASE }}
             >
-              {title}
-            </RollingButton>
+              <RollingButton
+                variant="secondary-dark"
+                onClick={handleScrollToServices}
+                className="!text-[15px] sm:!text-base !px-6 !py-3 !min-h-[48px]"
+              >
+                {title}
+              </RollingButton>
+            </motion.div>
           ))}
         </div>
       </div>

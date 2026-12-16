@@ -3,17 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { PageRoute } from './data/verityData';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { FeaturesShowcase } from './components/FeaturesShowcase';
-import { UseCasesSection } from './components/UseCasesSection';
-import { HowItWorksAndTeam } from './components/HowItWorksAndTeam';
-import { ComparisonAndTestimonials } from './components/ComparisonAndTestimonials';
-import { IntegrationsAndPricing } from './components/IntegrationsAndPricing';
-import { BottomCta, FaqSection, Footer } from './components/FaqAndFooter';
+import { Footer } from './components/FaqAndFooter';
 import {
   BlogPage,
   BriefRequestPage,
@@ -26,14 +21,85 @@ import { RitvamPage } from './components/RitvamPage';
 import { SutraPage } from './components/SutraPage';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
+import { PartnersPage, PartnersSection } from './components/PartnersSection';
 import { InsightsSection } from './components/SecondaryPages';
 import { VERITY_EASE } from './components/MotionPrimitives';
 
+const VALID_ROUTES: PageRoute[] = [
+  'home',
+  'partners',
+  'ritvam',
+  'sutra',
+  'dashboard',
+  'brief',
+  'blog',
+  'changelog',
+  'docs',
+  'case-studies',
+  'privacy',
+  'terms',
+  'refund',
+];
+
+function getRouteFromLocation(): { page: PageRoute; sectionId?: string } {
+  if (typeof window === 'undefined') return { page: 'home' };
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const hash = window.location.hash.replace(/^#/, '');
+  if (!path || path === 'home') {
+    return { page: 'home', sectionId: hash || undefined };
+  }
+  if (VALID_ROUTES.includes(path as PageRoute)) {
+    return { page: path as PageRoute };
+  }
+  return { page: 'home' };
+}
+
 export default function App() {
-  const [page, setPage] = useState<PageRoute>('home');
+  const [page, setPage] = useState<PageRoute>(() => getRouteFromLocation().page);
+
+  useEffect(() => {
+    const initial = getRouteFromLocation();
+    if (initial.page === 'home' && initial.sectionId) {
+      window.setTimeout(() => {
+        const el = document.getElementById(initial.sectionId!);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+    }
+
+    const handlePopState = () => {
+      const next = getRouteFromLocation();
+      setPage(next.page);
+      if (next.page === 'home' && next.sectionId) {
+        window.setTimeout(() => {
+          const el = document.getElementById(next.sectionId!);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const handleNavigate = useCallback((targetPage: PageRoute, sectionId?: string) => {
     setPage(targetPage);
+
+    const nextUrl =
+      targetPage === 'home'
+        ? sectionId
+          ? `/#${sectionId}`
+          : '/'
+        : `/${targetPage}`;
+
+    if (typeof window !== 'undefined' && window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({ page: targetPage, sectionId }, '', nextUrl);
+    }
 
     if (targetPage === 'home' && sectionId) {
       window.setTimeout(() => {
@@ -65,14 +131,8 @@ export default function App() {
                 <HeroSection onNavigate={handleNavigate} />
                 <AboutSection onNavigate={handleNavigate} />
                 <ServicesSection onNavigate={handleNavigate} />
+                <PartnersSection />
                 <InsightsSection onNavigate={handleNavigate} />
-                <FeaturesShowcase onNavigate={handleNavigate} />
-                <UseCasesSection />
-                <HowItWorksAndTeam onNavigate={handleNavigate} />
-                <ComparisonAndTestimonials onNavigate={handleNavigate} />
-                <IntegrationsAndPricing onNavigate={handleNavigate} />
-                <FaqSection />
-                <BottomCta onNavigate={handleNavigate} />
               </motion.div>
             )}
 
@@ -97,6 +157,18 @@ export default function App() {
                 transition={{ duration: 0.22, ease: VERITY_EASE }}
               >
                 <SutraPage onNavigate={handleNavigate} />
+              </motion.div>
+            )}
+
+            {page === 'partners' && (
+              <motion.div
+                key="partners"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22, ease: VERITY_EASE }}
+              >
+                <PartnersPage onNavigate={handleNavigate} />
               </motion.div>
             )}
 
