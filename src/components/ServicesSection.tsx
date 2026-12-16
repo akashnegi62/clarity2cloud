@@ -414,7 +414,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
                       : 'py-6'
                   }
                 >
-                  <div className="relative max-w-[1050px] mx-auto flex flex-col gap-12 lg:gap-16">
+                  <div className="relative max-w-[1200px] mx-auto flex flex-col gap-10 lg:gap-14">
                     {/* SVG L-shaped connecting paths between Card 01 -> 02 -> 03 on desktop */}
                     {isDesktop && !prefersReduced && (
                       <svg
@@ -423,14 +423,14 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
                       >
                         {/* Dotted background path connecting Card 01 bottom-right to Card 02 top-left, and Card 02 to 03 */}
                         <path
-                          d="M 320 180 L 460 180 L 460 260 L 600 260"
+                          d="M 440 160 L 580 160 L 580 230 L 720 230"
                           fill="none"
                           stroke="rgba(0,0,0,0.18)"
                           strokeWidth="2"
                           strokeDasharray="4 4"
                         />
                         <path
-                          d="M 640 440 L 780 440 L 780 520 L 920 520"
+                          d="M 760 410 L 900 410 L 900 480 L 1040 480"
                           fill="none"
                           stroke="rgba(0,0,0,0.18)"
                           strokeWidth="2"
@@ -438,22 +438,19 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
                         />
 
                         {/* Animated Glowing Beam & Leading Dot */}
-                        {/* We map engageProgress (0 to 1) along the total L-shape sequence */}
                         {(() => {
-                          const totalLen = 600;
+                          const totalLen = 650;
                           const currentLen = engageProgress * totalLen;
                           return (
-                            <>
-                              <path
-                                d="M 320 180 L 460 180 L 460 260 L 600 260 L 640 440 L 780 440 L 780 520 L 920 520"
-                                fill="none"
-                                stroke="#000000"
-                                strokeWidth="3"
-                                strokeDasharray={totalLen}
-                                strokeDashoffset={totalLen - currentLen}
-                                className="transition-all duration-75"
-                              />
-                            </>
+                            <path
+                              d="M 440 160 L 580 160 L 580 230 L 720 230 L 760 410 L 900 410 L 900 480 L 1040 480"
+                              fill="none"
+                              stroke="#000000"
+                              strokeWidth="3"
+                              strokeDasharray={totalLen}
+                              strokeDashoffset={totalLen - currentLen}
+                              className="transition-all duration-75"
+                            />
                           );
                         })()}
                       </svg>
@@ -463,16 +460,13 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
                       const threshold = idx / ENGAGEMENT_STEPS.length;
                       const isLit = isDesktop && !prefersReduced ? engageProgress >= threshold - 0.08 : true;
 
-                      // Staircase ladder alignment classes:
-                      // Phase 01: left-aligned
-                      // Phase 02: center/right-indented
-                      // Phase 03: right-indented
+                      // Staircase ladder alignment classes (left start -> indented right -> far right end):
                       const stairAlignment =
                         idx === 0
-                          ? 'mr-auto max-w-[440px]'
+                          ? 'mr-auto ml-0 pl-0 max-w-[440px]'
                           : idx === 1
-                            ? 'mx-auto max-w-[440px] translate-x-0 lg:translate-x-12'
-                            : 'ml-auto max-w-[440px] translate-x-0 lg:translate-x-24';
+                            ? 'mx-auto max-w-[440px] translate-x-12 lg:translate-x-28'
+                            : 'ml-auto mr-0 max-w-[440px] translate-x-0 lg:translate-x-56';
 
                       return (
                         <div
