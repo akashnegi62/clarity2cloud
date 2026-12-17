@@ -3,19 +3,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig } from 'motion/react';
 import { PageRoute } from './data/verityData';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { Footer } from './components/FaqAndFooter';
 import {
   BlogPage,
-  BriefRequestPage,
   ChangelogPage,
   DashboardPage,
   DocsOrCasesPage,
-  LegalPage,
 } from './components/SecondaryPages';
 import { RitvamPage } from './components/RitvamPage';
 import { SutraPage } from './components/SutraPage';
@@ -23,7 +21,7 @@ import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { PartnersPage, PartnersSection } from './components/PartnersSection';
 import { InsightsSection } from './components/SecondaryPages';
-import { VERITY_EASE } from './components/MotionPrimitives';
+import { getPageTitle, PageTransition } from './components/PageTransition';
 import ServicesPage from './services/page';
 import SovereignIntelligencePage from './services/sovereign-intelligence/page';
 import ElasticInfrastructurePage from './services/elastic-infrastructure/page';
@@ -83,6 +81,38 @@ function getRouteFromLocation(): { page: PageRoute; sectionId?: string } {
 export default function App() {
   const [page, setPage] = useState<PageRoute>(() => getRouteFromLocation().page);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [transitionTitle, setTransitionTitle] = useState('');
+  const timersRef = useRef<number[]>([]);
+
+  const clearTransitionTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
+
+  const runTransition = useCallback(
+    (targetPage: PageRoute, onCovered: () => void) => {
+      clearTransitionTimers();
+      setTransitionTitle(getPageTitle(targetPage));
+      setIsTransitioning(true);
+
+      const reducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const swapDelay = reducedMotion ? 110 : 370;
+      const exitDelay = reducedMotion ? 220 : 620;
+
+      const swapTimer = window.setTimeout(() => {
+        onCovered();
+      }, swapDelay);
+
+      const exitTimer = window.setTimeout(() => {
+        setIsTransitioning(false);
+      }, exitDelay);
+
+      timersRef.current.push(swapTimer, exitTimer);
+    },
+    [clearTransitionTimers]
+  );
 
   useEffect(() => {
     const initial = getRouteFromLocation();
@@ -97,352 +127,159 @@ export default function App() {
 
     const handlePopState = () => {
       const next = getRouteFromLocation();
-      setIsTransitioning(true);
-      setTimeout(() => {
+      runTransition(next.page, () => {
         setPage(next.page);
         if (next.page === 'home' && next.sectionId) {
           window.setTimeout(() => {
             const el = document.getElementById(next.sectionId!);
             if (el) {
-              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              el.scrollIntoView({ behavior: 'instant', block: 'start' });
             }
-          }, 60);
+          }, 40);
         } else {
           window.scrollTo({ top: 0, behavior: 'instant' });
         }
-        setTimeout(() => setIsTransitioning(false), 250);
-      }, 220);
+      });
     };
 
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      clearTransitionTimers();
+    };
+  }, [clearTransitionTimers, runTransition]);
 
-  const handleNavigate = useCallback((targetPage: PageRoute, sectionId?: string) => {
-    if (targetPage === page && !sectionId) return;
+  const handleNavigate = useCallback(
+    (targetPage: PageRoute, sectionId?: string) => {
+      if (targetPage === page && !sectionId) return;
 
-    setIsTransitioning(true);
-
-    setTimeout(() => {
-      setPage(targetPage);
-
-      const nextUrl =
-        targetPage === 'home'
-          ? sectionId
-            ? `/#${sectionId}`
-            : '/'
-          : `/${targetPage}`;
-
-      if (typeof window !== 'undefined' && window.location.pathname + window.location.hash !== nextUrl) {
-        window.history.pushState({ page: targetPage, sectionId }, '', nextUrl);
+      // In-page anchor scroll on the same page skips the full-screen page wipe
+      if (targetPage === page && sectionId) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
       }
 
-      if (targetPage === 'home' && sectionId) {
-        window.setTimeout(() => {
-          const el = document.getElementById(sectionId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, 60);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
+      runTransition(targetPage, () => {
+        setPage(targetPage);
 
-      if (typeof document !== 'undefined' && targetPage !== 'services' && !targetPage.startsWith('services/')) {
-        document.title = 'Clarity2Cloud Technology — Architect of the AI-Driven Enterprise';
-      }
+        const nextUrl =
+          targetPage === 'home'
+            ? sectionId
+              ? `/#${sectionId}`
+              : '/'
+            : `/${targetPage}`;
 
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 250);
-    }, 220);
-  }, [page]);
+        if (
+          typeof window !== 'undefined' &&
+          window.location.pathname + window.location.hash !== nextUrl
+        ) {
+          window.history.pushState({ page: targetPage, sectionId }, '', nextUrl);
+        }
+
+        if (targetPage === 'home' && sectionId) {
+          window.setTimeout(() => {
+            const el = document.getElementById(sectionId);
+            if (el) {
+              el.scrollIntoView({ behavior: 'instant', block: 'start' });
+            }
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        if (
+          typeof document !== 'undefined' &&
+          targetPage !== 'services' &&
+          !targetPage.startsWith('services/')
+        ) {
+          document.title = 'Clarity2Cloud Technology — Architect of the AI-Driven Enterprise';
+        }
+      });
+    },
+    [page, runTransition]
+  );
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-white text-black relative">
-        {/* Barba.js Style Page Transition Curtain Overlay */}
+        {/* Barba.js Left-to-Right Page Transition Curtain Overlay */}
         <AnimatePresence>
           {isTransitioning && (
-            <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: '0%' }}
-              exit={{ y: '-100%' }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-0 z-50 bg-black flex items-center justify-center text-white pointer-events-none"
-            >
-              <div className="flex flex-col items-center gap-3">
-                <span className="h-6 w-6 rounded-full border-2 border-white/20 border-t-white animate-spin" />
-                <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
-                  Loading View...
-                </span>
-              </div>
-            </motion.div>
+            <PageTransition key={transitionTitle} pageTitle={transitionTitle} />
           )}
         </AnimatePresence>
 
         <Navbar currentPage={page} onNavigate={handleNavigate} />
 
         <main className="flex-1">
-          <AnimatePresence mode="wait">
-            {page === 'home' && (
-              <motion.div
-                key="home"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <HeroSection onNavigate={handleNavigate} />
-                <AboutSection onNavigate={handleNavigate} />
-                <ServicesSection onNavigate={handleNavigate} />
-                <PartnersSection />
-                <InsightsSection onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'home' && (
+            <div>
+              <HeroSection onNavigate={handleNavigate} />
+              <AboutSection onNavigate={handleNavigate} />
+              <ServicesSection onNavigate={handleNavigate} />
+              <PartnersSection />
+              <InsightsSection onNavigate={handleNavigate} />
+            </div>
+          )}
 
-            {page === 'ritvam' && (
-              <motion.div
-                key="ritvam"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <RitvamPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'ritvam' && <RitvamPage onNavigate={handleNavigate} />}
 
-            {page === 'sutra' && (
-              <motion.div
-                key="sutra"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <SutraPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'sutra' && <SutraPage onNavigate={handleNavigate} />}
 
-            {page === 'services' && (
-              <motion.div
-                key="services"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <ServicesPage />
-              </motion.div>
-            )}
+          {page === 'services' && <ServicesPage />}
 
-            {page === 'services/sovereign-intelligence' && (
-              <motion.div
-                key="services-sovereign"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <SovereignIntelligencePage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'services/sovereign-intelligence' && (
+            <SovereignIntelligencePage onNavigate={handleNavigate} />
+          )}
 
-            {page === 'services/elastic-infrastructure' && (
-              <motion.div
-                key="services-elastic"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <ElasticInfrastructurePage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'services/elastic-infrastructure' && (
+            <ElasticInfrastructurePage onNavigate={handleNavigate} />
+          )}
 
-            {page === 'services/defensive-ai' && (
-              <motion.div
-                key="services-defensive"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <DefensiveAiPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'services/defensive-ai' && (
+            <DefensiveAiPage onNavigate={handleNavigate} />
+          )}
 
-            {page === 'services/ai-first-devops' && (
-              <motion.div
-                key="services-devops"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <AiFirstDevopsPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'services/ai-first-devops' && (
+            <AiFirstDevopsPage onNavigate={handleNavigate} />
+          )}
 
-            {page === 'partners' && (
-              <motion.div
-                key="partners"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <PartnersPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'partners' && <PartnersPage onNavigate={handleNavigate} />}
 
+          {page === 'dashboard' && <DashboardPage onNavigate={handleNavigate} />}
 
+          {(page === 'brief' || page === 'book-consultation') && (
+            <BookConsultationPage onNavigate={handleNavigate} />
+          )}
 
-            {page === 'dashboard' && (
-              <motion.div
-                key="dashboard"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <DashboardPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'thank-you' && <ThankYouPage onNavigate={handleNavigate} />}
 
-            {(page === 'brief' || page === 'book-consultation') && (
-              <motion.div
-                key="brief"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <BookConsultationPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'blog' && <BlogPage onNavigate={handleNavigate} />}
 
-            {page === 'thank-you' && (
-              <motion.div
-                key="thank-you"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <ThankYouPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'changelog' && <ChangelogPage onNavigate={handleNavigate} />}
 
-            {page === 'blog' && (
-              <motion.div
-                key="blog"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <BlogPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'case-studies' && <CaseStudiesPage onNavigate={handleNavigate} />}
 
-            {page === 'changelog' && (
-              <motion.div
-                key="changelog"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <ChangelogPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {(page === 'insight' || page === 'insights') && (
+            <InsightsFolderPage onNavigate={handleNavigate} />
+          )}
 
-            {page === 'case-studies' && (
-              <motion.div
-                key="case-studies"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <CaseStudiesPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'about' && <AboutPage onNavigate={handleNavigate} />}
 
-            {(page === 'insight' || page === 'insights') && (
-              <motion.div
-                key="insight"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <InsightsFolderPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'docs' && <DocsOrCasesPage type="docs" onNavigate={handleNavigate} />}
 
-            {page === 'about' && (
-              <motion.div
-                key="about"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: VERITY_EASE }}
-              >
-                <AboutPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {(page === 'privacy' || page === 'privacy-policy') && (
+            <PrivacyPolicyPage onNavigate={handleNavigate} />
+          )}
 
-            {page === 'docs' && (
-              <motion.div
-                key="docs"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <DocsOrCasesPage type="docs" onNavigate={handleNavigate} />
-              </motion.div>
-            )}
+          {page === 'terms' && <TermsPage onNavigate={handleNavigate} />}
 
-            {(page === 'privacy' || page === 'privacy-policy') && (
-              <motion.div
-                key="privacy"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <PrivacyPolicyPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
-
-            {page === 'terms' && (
-              <motion.div
-                key="terms"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <TermsPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
-
-            {(page === 'cookie-policy' || page === 'refund') && (
-              <motion.div
-                key="cookie-policy"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22, ease: VERITY_EASE }}
-              >
-                <CookiePolicyPage onNavigate={handleNavigate} />
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {(page === 'cookie-policy' || page === 'refund') && (
+            <CookiePolicyPage onNavigate={handleNavigate} />
+          )}
         </main>
 
         <Footer onNavigate={handleNavigate} />
