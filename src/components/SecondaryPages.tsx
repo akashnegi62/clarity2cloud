@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, Plus, ShieldCheck } from 'lucide-react';
 import {
   BLOG_POSTS,
@@ -143,7 +143,7 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
               <p className="eyebrow text-black">Frequently Asked Questions</p>
               <AnimatedText
                 as="h3"
-                lines={[{ text: 'AEO Answer Section — paired with FAQPage JSON-LD' }]}
+                lines={[{ text: 'Clarity on what we do, and how.' }]}
                 className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.08] text-black [text-wrap:balance]"
               />
             </Reveal>
@@ -200,41 +200,8 @@ export function InsightsSection({ onNavigate }: BlogPageProps) {
           </div>
         </div>
 
-        {/* Planning an enterprise AI initiative? */}
-        <div className="mt-24 rounded-3xl border border-white/20 bg-black text-white p-8 sm:p-12 text-center relative overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <img
-              src="/assets/aistudio/bg2_21812119.jpg"
-              alt=""
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover object-center opacity-45 animate-hero-wave select-none"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/90" />
-          </div>
-          <div className="relative z-10">
-            <Reveal>
-              <AnimatedText
-                as="h3"
-                lines={[{ text: 'Planning an enterprise AI initiative?' }]}
-                className="display text-3xl sm:text-4xl font-semibold text-white"
-              />
-            <p className="mx-auto mt-4 max-w-2xl text-lg sm:text-[1.2rem] text-white leading-relaxed">
-              Our consulting team helps organizations assess AI readiness, design compliant cloud and
-              data architectures, and operationalize AI in production. (Need hardware sizing or GPU
-              capacity? Explore infrastructure tools at GPUMonk.)
-            </p>
-            <div className="mt-8 flex justify-center">
-              <RollingButton
-                variant="inverse"
-                onClick={() => onNavigate('brief')}
-                icon={<ArrowRight className="w-4 h-4" />}
-              >
-                Book a Consultation
-              </RollingButton>
-            </div>
-          </Reveal>
-          </div>
-        </div>
+        {/* Planning an enterprise AI initiative? — Scroll Zoom-In Reveal Banner */}
+        <PlanningCtaBanner onNavigate={onNavigate} prefersReduced={!!prefersReduced} />
       </div>
     </section>
   );
@@ -716,6 +683,123 @@ export function LegalPage({
           Clarity2Cloud Technology Pvt Ltd operates with strict adherence to data protection, client confidentiality, and fair contracting standards. For specific legal inquiries, contact legal@clarity2cloud.com.
         </p>
       </div>
+    </div>
+  );
+}
+
+function PlanningCtaBanner({
+  onNavigate,
+  prefersReduced,
+}: {
+  onNavigate: (page: PageRoute, sectionId?: string) => void;
+  prefersReduced: boolean;
+}) {
+  const bannerRef = React.useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: bannerRef,
+    offset: ['start 94%', 'center 62%'],
+  });
+
+  const smoothZoom = useSpring(scrollYProgress, {
+    stiffness: 380,
+    damping: 38,
+    restDelta: 0.001,
+  });
+
+  const scale = useTransform(smoothZoom, [0, 1], [0.88, 1]);
+  const opacity = useTransform(smoothZoom, [0, 0.35, 1], [0.25, 0.78, 1]);
+  const bgScale = useTransform(smoothZoom, [0, 1], [1.18, 1.02]);
+  const innerY = useTransform(smoothZoom, [0, 1], [24, 0]);
+
+  return (
+    <div ref={bannerRef} className="mt-24">
+      <motion.div
+        style={
+          prefersReduced
+            ? undefined
+            : {
+                scale,
+                opacity,
+                transformOrigin: '50% 50%',
+                willChange: 'transform, opacity',
+              }
+        }
+        className="relative overflow-hidden rounded-[28px] border border-white/15 bg-black text-white shadow-[0_32px_80px_-28px_rgba(0,0,0,0.45)]"
+      >
+        {/* Atmospheric Backdrop with Counter-Scale Zoom Depth */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <motion.img
+            src="/src/assets/images/planning_cta_bg_1797490948888.jpg"
+            alt=""
+            referrerPolicy="no-referrer"
+            style={prefersReduced ? undefined : { scale: bgScale, willChange: 'transform' }}
+            className="h-full w-full object-cover object-center opacity-55 select-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-black/85 via-black/60 to-black/90" />
+          <div
+            className="absolute inset-0 opacity-25"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+            }}
+          />
+        </div>
+
+        <motion.div
+          style={prefersReduced ? undefined : { y: innerY }}
+          className="relative z-10 p-8 sm:p-12 lg:p-14 text-left"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
+                Strategic Consulting
+              </p>
+              <AnimatedText
+                as="h3"
+                lines={[{ text: 'Planning an enterprise AI initiative?' }]}
+                className="display mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.06] text-white [text-wrap:balance]"
+              />
+              <p className="mt-5 max-w-xl text-base sm:text-[17px] leading-relaxed text-zinc-300">
+                Our consulting team helps organizations assess AI readiness, design compliant cloud and
+                data architectures, and operationalize AI in production. (Need hardware sizing or GPU
+                capacity? Explore infrastructure tools at GPUMonk.)
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <RollingButton
+                  variant="inverse"
+                  onClick={() => onNavigate('brief')}
+                  icon={<ArrowRight className="w-4 h-4" />}
+                >
+                  Book a Consultation
+                </RollingButton>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-10">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-zinc-400 pb-3 border-b border-white/15">
+                Initiative Scope
+              </p>
+              <ul className="divide-y divide-white/10">
+                {[
+                  { num: '01', label: 'Readiness & Architecture Assessment' },
+                  { num: '02', label: 'Compliance & Data Sovereignty' },
+                  { num: '03', label: 'Production Pilot Roadmap' },
+                ].map((item) => (
+                  <li
+                    key={item.num}
+                    className="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-[15px] text-zinc-200"
+                  >
+                    <span className="font-medium text-white">{item.label}</span>
+                    <span className="font-mono text-xs text-zinc-400 tnum">{item.num}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }

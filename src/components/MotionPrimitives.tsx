@@ -88,23 +88,16 @@ export function AnimatedText({
     }
     if (hasAppeared) return;
 
-    const checkVisibility = () => {
+    const timer = window.setTimeout(() => {
       const el = ref.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       if (rect.height > 0 && rect.top <= window.innerHeight && rect.bottom >= 0) {
         setHasAppeared(true);
       }
-    };
-
-    checkVisibility();
-    const timer = window.setTimeout(checkVisibility, 120);
-    window.addEventListener('scroll', checkVisibility, { passive: true });
-    window.addEventListener('resize', checkVisibility, { passive: true });
+    }, 120);
     return () => {
       window.clearTimeout(timer);
-      window.removeEventListener('scroll', checkVisibility);
-      window.removeEventListener('resize', checkVisibility);
     };
   }, [hasAppeared, immediate, inView]);
 

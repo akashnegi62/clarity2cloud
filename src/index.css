@@ -21,7 +21,6 @@
     background-color: #ffffff;
     color: #000000;
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
   }
 
   body {

@@ -108,8 +108,8 @@ export function PartnersSection({ isStandalonePage = false }: PartnersSectionPro
 
     return visiblePartners.map((partner, idx) => {
       const w = compact
-        ? Math.min(186, Math.max(132, Math.round(partner.name.length * 8.6 + 64)))
-        : Math.min(252, Math.max(158, Math.round(partner.name.length * 10.2 + 84)));
+        ? Math.min(216, Math.max(132, Math.round(partner.name.length * 8.6 + 68)))
+        : Math.min(272, Math.max(158, Math.round(partner.name.length * 10.2 + 86)));
 
       const col = idx % cols;
       const row = Math.floor(idx / cols);
@@ -258,7 +258,17 @@ export function PartnersSection({ isStandalonePage = false }: PartnersSectionPro
     const runner = Matter.Runner.create();
     Matter.Runner.run(runner, engine);
 
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        runner.enabled = isVisible;
+      },
+      { threshold: 0.01 }
+    );
+    visibilityObserver.observe(stageEl);
+
     return () => {
+      visibilityObserver.disconnect();
       window.clearTimeout(ceilingFallbackTimer);
       Matter.Events.off(engine, 'afterUpdate', syncDom);
       Matter.Runner.stop(runner);
@@ -443,7 +453,7 @@ export function PartnersSection({ isStandalonePage = false }: PartnersSectionPro
         <div
           ref={stageRef}
           onPointerMove={handleStagePointerMove}
-          className="relative h-[200px] w-full overflow-hidden rounded-3xl border-0 bg-black select-none cursor-grab active:cursor-grabbing"
+          className="relative h-[290px] sm:h-[250px] w-full overflow-hidden rounded-3xl border-0 bg-black select-none cursor-grab active:cursor-grabbing"
         >
           {brickLayouts.map(({ partner, w, h }) => {
             const isSelected = selectedPartner?.id === partner.id;

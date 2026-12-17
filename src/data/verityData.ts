@@ -1,16 +1,28 @@
 export type PageRoute =
   | 'home'
+  | 'services'
+  | 'services/sovereign-intelligence'
+  | 'services/elastic-infrastructure'
+  | 'services/defensive-ai'
+  | 'services/ai-first-devops'
   | 'partners'
   | 'ritvam'
   | 'sutra'
   | 'dashboard'
   | 'brief'
+  | 'book-consultation'
+  | 'thank-you'
   | 'blog'
+  | 'insight'
+  | 'insights'
+  | 'about'
   | 'changelog'
   | 'docs'
   | 'case-studies'
   | 'privacy'
+  | 'privacy-policy'
   | 'terms'
+  | 'cookie-policy'
   | 'refund';
 
 export interface DeploymentModel {
@@ -899,11 +911,39 @@ export const PARTNER_CATEGORIES: PartnerCategory[] = [
 export const TRUST_PARTNERS: TrustPartner[] = [
   // Sovereign Intelligence
   {
-    id: 'nvidia',
-    name: 'NVIDIA',
+    id: 'gemini',
+    name: 'Gemini',
     category: 'sovereign',
-    role: 'NIM inference microservices, TensorRT-LLM & NeMo Guardrails',
-    accent: '#76B900',
+    role: 'Multimodal enterprise reasoning, long-context synthesis & grounded workflows',
+    accent: '#4285F4',
+  },
+  {
+    id: 'openai',
+    name: 'OpenAI',
+    category: 'sovereign',
+    role: 'Frontier reasoning models, structured tool calling & enterprise API governance',
+    accent: '#10A37F',
+  },
+  {
+    id: 'neysa',
+    name: 'Neysa',
+    category: 'sovereign',
+    role: 'Sovereign AI cloud acceleration, managed GPU fabrics & regional compliance',
+    accent: '#6366F1',
+  },
+  {
+    id: 'nebius',
+    name: 'Nebius',
+    category: 'sovereign',
+    role: 'Dedicated AI compute clusters, sovereign model training & high-throughput inference',
+    accent: '#2563EB',
+  },
+  {
+    id: 'modal',
+    name: 'Modal',
+    category: 'sovereign',
+    role: 'Serverless GPU containers, fast cold-start inference & elastic Python pipelines',
+    accent: '#22C55E',
   },
   {
     id: 'huggingface',
@@ -913,35 +953,70 @@ export const TRUST_PARTNERS: TrustPartner[] = [
     accent: '#FF9D00',
   },
   {
-    id: 'anthropic',
-    name: 'Anthropic',
-    category: 'sovereign',
-    role: 'Constitutional enterprise reasoning & governed agent workflows',
-    accent: '#D97757',
-  },
-  {
     id: 'databricks',
     name: 'Databricks',
     category: 'sovereign',
     role: 'Mosaic AI & Unity Catalog for governed lakehouse intelligence',
     accent: '#FF3621',
   },
-  {
-    id: 'snowflake',
-    name: 'Snowflake',
-    category: 'sovereign',
-    role: 'Cortex AI & cross-region sovereign enterprise data sharing',
-    accent: '#29B5E8',
-  },
-  {
-    id: 'mistral',
-    name: 'Mistral AI',
-    category: 'sovereign',
-    role: 'High-efficiency sovereign & VPC-deployable foundation models',
-    accent: '#F5532D',
-  },
 
   // Elastic AI Infrastructure
+  {
+    id: 'nvidia',
+    name: 'NVIDIA',
+    category: 'elastic',
+    role: 'NIM inference microservices, TensorRT-LLM & accelerated GPU compute fabrics',
+    accent: '#76B900',
+  },
+  {
+    id: 'dell',
+    name: 'Dell',
+    category: 'elastic',
+    role: 'PowerEdge AI Factory servers, enterprise storage & validated hybrid clusters',
+    accent: '#007DB8',
+  },
+  {
+    id: 'truenas',
+    name: 'TrueNAS',
+    category: 'elastic',
+    role: 'High-throughput ZFS enterprise data lakes & resilient on-prem AI storage',
+    accent: '#0095D5',
+  },
+  {
+    id: 'cisco',
+    name: 'Cisco',
+    category: 'elastic',
+    role: 'AI-ready data center switching, Nexus fabrics & unified hybrid networking',
+    accent: '#049FD9',
+  },
+  {
+    id: 'grandstream',
+    name: 'Grandstream',
+    category: 'elastic',
+    role: 'Enterprise edge networking, unified communications & branch connectivity',
+    accent: '#0066B3',
+  },
+  {
+    id: 'gigabyte',
+    name: 'GIGABYTE',
+    category: 'elastic',
+    role: 'High-density GPU server chassis & liquid-cooled enterprise AI nodes',
+    accent: '#005BAC',
+  },
+  {
+    id: 'supermicro',
+    name: 'Supermicro',
+    category: 'elastic',
+    role: 'Rack-scale HGX/MGX GPU systems & energy-efficient data center compute',
+    accent: '#C8102E',
+  },
+  {
+    id: 'asus',
+    name: 'ASUS',
+    category: 'elastic',
+    role: 'ESC GPU server platforms, workstation inference nodes & enterprise hardware',
+    accent: '#00539B',
+  },
   {
     id: 'aws',
     name: 'AWS',
@@ -953,7 +1028,7 @@ export const TRUST_PARTNERS: TrustPartner[] = [
     id: 'azure',
     name: 'Azure',
     category: 'elastic',
-    role: 'Private OpenAI endpoints, AKS GPU pools & Microsoft 365',
+    role: 'Private OpenAI endpoints, AKS GPU pools & Microsoft enterprise cloud',
     accent: '#0078D4',
   },
   {
@@ -963,42 +1038,28 @@ export const TRUST_PARTNERS: TrustPartner[] = [
     role: 'Vertex AI, TPU/GPU clusters & BigQuery enterprise pipelines',
     accent: '#4285F4',
   },
-  {
-    id: 'kubernetes',
-    name: 'Kubernetes',
-    category: 'elastic',
-    role: 'Multi-cloud GPU workload scheduling & auto-scaling clusters',
-    accent: '#326CE5',
-  },
-  {
-    id: 'terraform',
-    name: 'Terraform',
-    category: 'elastic',
-    role: 'Reproducible sovereign VPC & multi-cloud infrastructure code',
-    accent: '#7B42BC',
-  },
-  {
-    id: 'gpumonk',
-    name: 'GPUMonk',
-    category: 'elastic',
-    role: 'Dedicated bare-metal GPU hardware & air-gapped GPUaaS clusters',
-    accent: '#18181B',
-  },
 
   // Defensive AI & Data Resilience
   {
-    id: 'cloudflare',
-    name: 'Cloudflare',
+    id: 'paloalto',
+    name: 'Palo Alto Networks',
     category: 'defensive',
-    role: 'Zero-trust AI Gateway, edge DLP & prompt anomaly filtering',
-    accent: '#F38020',
+    role: 'AI Runtime Security, Prisma Cloud posture & zero-trust perimeter defense',
+    accent: '#FA582D',
   },
   {
-    id: 'crowdstrike',
-    name: 'CrowdStrike',
+    id: 'fortinet',
+    name: 'Fortinet',
     category: 'defensive',
-    role: 'Runtime workload protection & autonomous threat telemetry',
-    accent: '#E01F26',
+    role: 'Next-gen firewalling, FortiSASE & automated network segmentation',
+    accent: '#EE3124',
+  },
+  {
+    id: 'sophos',
+    name: 'Sophos',
+    category: 'defensive',
+    role: 'Managed detection & response (MDR) and adaptive endpoint protection',
+    accent: '#005EB8',
   },
   {
     id: 'okta',
@@ -1008,11 +1069,25 @@ export const TRUST_PARTNERS: TrustPartner[] = [
     accent: '#007DC1',
   },
   {
-    id: 'vault',
-    name: 'Vault',
+    id: 'hexnode',
+    name: 'Hexnode',
     category: 'defensive',
-    role: 'Zero-trust secrets management, KMS & cryptographic isolation',
-    accent: '#111111',
+    role: 'Unified endpoint management (UEM) & zero-touch device compliance',
+    accent: '#3B82F6',
+  },
+  {
+    id: 'syteca',
+    name: 'Syteca',
+    category: 'defensive',
+    role: 'Insider risk management, session auditing & privileged access monitoring',
+    accent: '#4F46E5',
+  },
+  {
+    id: 'acronis',
+    name: 'Acronis',
+    category: 'defensive',
+    role: 'Immutable cyber backup, ransomware recovery & workload resilience',
+    accent: '#00204D',
   },
   {
     id: 'wiz',
@@ -1022,56 +1097,85 @@ export const TRUST_PARTNERS: TrustPartner[] = [
     accent: '#2B6AFF',
   },
   {
-    id: 'ritvam',
-    name: 'Ritvam',
+    id: 'rubrik',
+    name: 'Rubrik',
     category: 'defensive',
-    role: 'Non-bypassable AI governance chokepoint & immutable audit ledger',
-    accent: '#059669',
+    role: 'Zero-trust data security, cyber recovery & AI dataset resilience',
+    accent: '#00B2A9',
+  },
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare',
+    category: 'defensive',
+    role: 'Zero-trust AI Gateway, edge DLP & prompt anomaly filtering',
+    accent: '#F38020',
+  },
+  {
+    id: 'tailscale',
+    name: 'Tailscale',
+    category: 'defensive',
+    role: 'WireGuard mesh networking for private VPCs & air-gapped AI access',
+    accent: '#18181B',
   },
 
   // AI-First DevOps & Operations
   {
-    id: 'datadog',
-    name: 'Datadog',
+    id: 'postman',
+    name: 'Postman',
     category: 'devops',
-    role: 'LLM observability, token cost tracking & drift detection',
-    accent: '#632CA6',
+    role: 'Automated API contract testing, AI agent endpoint governance & collections',
+    accent: '#FF6C37',
   },
   {
-    id: 'github',
-    name: 'GitHub',
+    id: 'perforce',
+    name: 'Perforce',
     category: 'devops',
-    role: 'Automated evaluation pipelines & CI/CD release governance',
-    accent: '#181717',
+    role: 'High-scale version control, artifact traceability & release orchestration',
+    accent: '#00A3E0',
   },
   {
-    id: 'servicenow',
-    name: 'ServiceNow',
+    id: 'newrelic',
+    name: 'New Relic',
     category: 'devops',
-    role: 'ITSM automation, incident routing & change approvals',
-    accent: '#62D84E',
+    role: 'Full-stack APM, LLM token telemetry & real-time latency diagnostics',
+    accent: '#1CE783',
   },
   {
-    id: 'jira',
-    name: 'Jira',
+    id: 'solarwinds',
+    name: 'SolarWinds',
     category: 'devops',
-    role: 'Engineering backlog orchestration & audit-linked workflows',
-    accent: '#0052CC',
+    role: 'Hybrid infrastructure monitoring, network observability & ITSM operations',
+    accent: '#F99D1C',
   },
   {
-    id: 'grafana',
-    name: 'Grafana',
+    id: 'vunet',
+    name: 'VuNet',
     category: 'devops',
-    role: 'GPU utilization dashboards & latency SLO alerting',
-    accent: '#F46800',
+    role: 'Business-journey observability & AI-driven anomaly correlation',
+    accent: '#0EA5E9',
   },
   {
-    id: 'slack',
-    name: 'Slack',
+    id: 'openobserve',
+    name: 'OpenObserve',
     category: 'devops',
-    role: 'Human-in-the-loop escalations & real-time operational approvals',
-    accent: '#E01E5A',
+    role: 'High-efficiency log, trace & metrics pipelines for AI workloads',
+    accent: '#F59E0B',
+  },
+  {
+    id: 'autonomops',
+    name: 'AutonomOps AI',
+    category: 'devops',
+    role: 'Autonomous incident triage, self-healing runbooks & AIOps automation',
+    accent: '#7C3AED',
+  },
+  {
+    id: 'elastic',
+    name: 'Elastic',
+    category: 'devops',
+    role: 'Vector search, RAG indexing & unified enterprise observability',
+    accent: '#00BFB3',
   },
 ];
+
 
 

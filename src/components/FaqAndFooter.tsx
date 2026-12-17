@@ -130,11 +130,11 @@ export function BottomCta({ onNavigate }: FaqAndFooterProps) {
 
 export function Footer({ onNavigate }: FaqAndFooterProps) {
   return (
-    <footer className="relative overflow-hidden bg-black text-white py-14 sm:py-16">
+    <footer className="relative overflow-hidden bg-black text-white py-14 sm:py-16 border-t border-white/15">
       <BlackWaveBackdrop />
       <div className="relative mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <button
               type="button"
               onClick={() => onNavigate('home')}
@@ -145,116 +145,21 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
               </span>
             </button>
             <p className="max-w-xs text-base leading-relaxed text-zinc-400">
-              The enterprise AI control plane for regulated industries.
+              AI consulting, strategy and enterprise technology transformation.
             </p>
-            <div className="pt-2 text-xs text-zinc-500">
-              <p>A venture of</p>
-              <p className="mt-0.5 font-semibold text-white">
-                Clarity2Cloud Technology Pvt. Ltd.
-              </p>
-            </div>
-            <div className="pt-1">
-              <RollingButton variant="inverse" onClick={() => onNavigate('brief')}>
-                Start Now
-              </RollingButton>
-            </div>
           </div>
 
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
             <div>
-              <h3 className="font-display font-semibold text-white mb-4">About</h3>
+              <h3 className="font-display font-semibold text-white mb-4">Company</h3>
               <ul className="space-y-2.5 text-zinc-400">
                 <li>
                   <button
                     type="button"
-                    onClick={() => onNavigate('home')}
+                    onClick={() => onNavigate('about')}
                     className="hover:text-white transition-colors cursor-pointer"
                   >
-                    About Us
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('home', 'control-plane')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    Platform
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('home', 'control-plane')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    Governance
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('home', 'control-plane')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    Intelligence
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('home', 'control-plane')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    Inference
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('home', 'agents')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    Workforce
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-display font-semibold text-white mb-4">
-                AI Infrastructure
-              </h3>
-              <ul className="space-y-2.5 text-zinc-400">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('home', 'agents')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    GPU Monk
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('partners')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    Partners
-                  </button>
-                </li>
-              </ul>
-
-              <h3 className="font-display font-semibold text-white mt-7 mb-4">Resources</h3>
-              <ul className="space-y-2.5 text-zinc-400">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('docs')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    Documentation
+                    About
                   </button>
                 </li>
                 <li>
@@ -269,44 +174,94 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
                 <li>
                   <button
                     type="button"
-                    onClick={() => onNavigate('blog')}
+                    onClick={() => onNavigate('insight')}
                     className="hover:text-white transition-colors cursor-pointer"
                   >
-                    Blog
+                    Insights
                   </button>
                 </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('changelog')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
-                    Changelog
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-display font-semibold text-white mb-4">Connect</h3>
-              <ul className="space-y-2.5 text-zinc-400">
                 <li>
                   <button
                     type="button"
                     onClick={() => onNavigate('brief')}
                     className="hover:text-white transition-colors cursor-pointer"
                   >
-                    Request Architecture Brief
+                    Contact
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display font-semibold text-white mb-4">Services</h3>
+              <ul className="space-y-2.5 text-zinc-400">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('services/sovereign-intelligence')}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Sovereign Intelligence
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('services/elastic-infrastructure')}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Elastic Infrastructure
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('services/defensive-ai')}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Defensive AI
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('services/ai-first-devops')}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    AI First DevOps
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display font-semibold text-white mb-4">Our Companies</h3>
+              <ul className="space-y-2.5 text-zinc-400">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('ritvam')}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Ritvam
                   </button>
                 </li>
                 <li>
                   <a
-                    href="mailto:support@clarity2cloud.com"
+                    href="https://gpumonk.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:text-white transition-colors"
                   >
-                    support@clarity2cloud.com
+                    GPUMonk
                   </a>
                 </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display font-semibold text-white mb-4">Legal</h3>
+              <ul className="space-y-2.5 text-zinc-400">
                 <li>
                   <button
                     type="button"
@@ -322,7 +277,7 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
                     onClick={() => onNavigate('terms')}
                     className="hover:text-white transition-colors cursor-pointer"
                   >
-                    Terms of Service
+                    Terms
                   </button>
                 </li>
                 <li>
@@ -331,7 +286,7 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
                     onClick={() => onNavigate('refund')}
                     className="hover:text-white transition-colors cursor-pointer"
                   >
-                    Refund Policy
+                    Cookie Policy
                   </button>
                 </li>
               </ul>
@@ -339,9 +294,8 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>© 2026 Clarity2Cloud. All rights reserved.</p>
-          <p>Clarity2Cloud Technology Pvt. Ltd.</p>
+        <div className="pt-8 text-xs text-zinc-500">
+          <p>© 2026 Clarity2Cloud Technology Pvt Ltd. All rights reserved.</p>
         </div>
       </div>
     </footer>

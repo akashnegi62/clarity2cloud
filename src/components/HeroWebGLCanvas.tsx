@@ -337,6 +337,7 @@ export function HeroWebGLCanvas({ pointerRef }: HeroWebGLCanvasProps) {
     // Smooth animation state
     let frameId = 0;
     let isDisposed = false;
+    let isVisible = true;
     const clock = new THREE.Clock();
     const smoothMouseWorld = new THREE.Vector3(0, 0, 0);
     const prevMouseWorld = new THREE.Vector3(0, 0, 0);
@@ -353,7 +354,7 @@ export function HeroWebGLCanvas({ pointerRef }: HeroWebGLCanvasProps) {
       }
       gl.flush();
       const poll = () => {
-        if (isDisposed) {
+        if (isDisposed || !isVisible) {
           gl.deleteSync(sync);
           return;
         }
@@ -369,7 +370,7 @@ export function HeroWebGLCanvas({ pointerRef }: HeroWebGLCanvasProps) {
     }
 
     function tick() {
-      if (isDisposed) return;
+      if (isDisposed || !isVisible) return;
 
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
@@ -435,10 +436,30 @@ export function HeroWebGLCanvas({ pointerRef }: HeroWebGLCanvasProps) {
       }
     }
 
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = entries.some((e) => e.isIntersecting);
+        if (nextVisible && !isVisible) {
+          isVisible = true;
+          clock.getDelta();
+          tick();
+        } else {
+          isVisible = nextVisible;
+          if (!isVisible) {
+            cancelAnimationFrame(frameId);
+            clearTimeout(frameId);
+          }
+        }
+      },
+      { threshold: 0.01 }
+    );
+    visibilityObserver.observe(container);
+
     tick();
 
     return () => {
       isDisposed = true;
+      visibilityObserver.disconnect();
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver.disconnect();

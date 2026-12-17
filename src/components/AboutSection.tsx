@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
@@ -75,6 +75,14 @@ const APPROACH_ITEMS = [
 export function AboutSection({ onNavigate }: AboutSectionProps) {
   const [activePair, setActivePair] = useState<number>(0);
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    const interval = setInterval(() => {
+      setActivePair((prev) => (prev + 1) % REALITY_ITEMS.length);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [prefersReduced]);
 
   const handleSisterBrandClick = (brand: 'ritvam' | 'gpumonk', url: string) => {
     if (brand === 'ritvam') {
