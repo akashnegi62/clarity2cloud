@@ -421,7 +421,7 @@ export default function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
       <section className="py-20 sm:py-28 bg-white text-black border-t border-black/10">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-black/10 text-left">
+            <div className="flex flex-col gap-7 pb-10 border-b border-black/10 text-left">
               <div>
                 <p className="eyebrow text-black">Client Deployments</p>
                 <h2 className="display mt-2.5 text-3xl sm:text-4xl font-semibold leading-[1.08] text-black [text-wrap:balance]">
@@ -433,7 +433,7 @@ export default function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
               <div
                 role="tablist"
                 aria-label="Filter case studies by architectural layer"
-                className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-zinc-100 border border-black/10"
+                className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-3xl sm:rounded-full bg-zinc-100 border border-black/10 self-start max-w-full"
               >
                 {LAYER_FILTERS.map((filter) => {
                   const active = activeFilter === filter;
@@ -444,9 +444,9 @@ export default function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveFilter(filter)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-black text-white'
+                          ? 'bg-black text-white shadow-xs'
                           : 'text-zinc-700 hover:text-black hover:bg-black/5'
                       }`}
                     >

@@ -22,7 +22,6 @@ import { ServicesSection } from './components/ServicesSection';
 import { PartnersPage, PartnersSection } from './components/PartnersSection';
 import { InsightsSection } from './components/SecondaryPages';
 import { getPageTitle, PageTransition } from './components/PageTransition';
-import ServicesPage from './services/page';
 import SovereignIntelligencePage from './services/sovereign-intelligence/page';
 import ElasticInfrastructurePage from './services/elastic-infrastructure/page';
 import DefensiveAiPage from './services/defensive-ai/page';
@@ -39,7 +38,6 @@ import CookiePolicyPage from './cookie-policy/page';
 
 const VALID_ROUTES: PageRoute[] = [
   'home',
-  'services',
   'services/sovereign-intelligence',
   'services/elastic-infrastructure',
   'services/defensive-ai',
@@ -192,7 +190,6 @@ export default function App() {
 
         if (
           typeof document !== 'undefined' &&
-          targetPage !== 'services' &&
           !targetPage.startsWith('services/')
         ) {
           document.title = 'Clarity2Cloud Technology — Architect of the AI-Driven Enterprise';
@@ -228,8 +225,6 @@ export default function App() {
           {page === 'ritvam' && <RitvamPage onNavigate={handleNavigate} />}
 
           {page === 'sutra' && <SutraPage onNavigate={handleNavigate} />}
-
-          {page === 'services' && <ServicesPage />}
 
           {page === 'services/sovereign-intelligence' && (
             <SovereignIntelligencePage onNavigate={handleNavigate} />

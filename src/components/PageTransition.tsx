@@ -4,7 +4,6 @@ import { PageRoute } from '../data/verityData';
 
 export const PAGE_TITLES: Record<PageRoute, string> = {
   home: 'Home',
-  services: 'Services',
   'services/sovereign-intelligence': 'Sovereign Intelligence',
   'services/elastic-infrastructure': 'Elastic Infrastructure',
   'services/defensive-ai': 'Defensive AI',

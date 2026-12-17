@@ -10,7 +10,6 @@ interface NavbarProps {
 }
 
 const SERVICES_MENU_ITEMS: { label: string; page: PageRoute }[] = [
-  { label: 'All Services', page: 'services' },
   { label: 'Sovereign Intelligence', page: 'services/sovereign-intelligence' },
   { label: 'Elastic Infrastructure', page: 'services/elastic-infrastructure' },
   { label: 'Defensive AI', page: 'services/defensive-ai' },
@@ -48,7 +47,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const servicesDropdownRef = useRef<HTMLDivElement>(null);
-  const isServicesActive = currentPage === 'services' || currentPage.startsWith('services/');
+  const isServicesActive = currentPage.startsWith('services/');
   const [onDarkBg, setOnDarkBg] = useState(DARK_HERO_PAGES.includes(currentPage));
 
   useEffect(() => {
@@ -234,34 +233,26 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                         : 'bg-white/95 border-black/15 text-zinc-700 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.16)]'
                     }`}
                   >
-                    {SERVICES_MENU_ITEMS.map((item, idx) => {
+                    {SERVICES_MENU_ITEMS.map((item) => {
                       const active = currentPage === item.page;
                       return (
-                        <React.Fragment key={item.page}>
-                          {idx === 1 && (
-                            <div
-                              className={`my-1 h-px ${
-                                onDarkBg ? 'bg-white/10' : 'bg-black/10'
-                              }`}
-                            />
-                          )}
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => handleLinkClick(item.page)}
-                            className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                              active
-                                ? onDarkBg
-                                  ? 'bg-white text-black'
-                                  : 'bg-black text-white'
-                                : onDarkBg
-                                  ? 'hover:bg-white/10 hover:text-white'
-                                  : 'hover:bg-black/5 hover:text-black'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        </React.Fragment>
+                        <button
+                          key={item.page}
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleLinkClick(item.page)}
+                          className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                            active
+                              ? onDarkBg
+                                ? 'bg-white text-black'
+                                : 'bg-black text-white'
+                              : onDarkBg
+                                ? 'hover:bg-white/10 hover:text-white'
+                                : 'hover:bg-black/5 hover:text-black'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
                       );
                     })}
                   </div>

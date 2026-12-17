@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Server,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { PageRoute } from '../data/verityData';
 import {
@@ -121,14 +120,20 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
             {/* Right Column: Mission Definition Card */}
             <Reveal delay={0.08} className="lg:col-span-7 flex">
               <InteractiveCard className="rounded-3xl border border-black/15 bg-zinc-50 p-7 sm:p-9 hover:border-black/40 hover:shadow-[0_20px_48px_-28px_rgba(0,0,0,0.12)] transition-colors flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-black" />
-                    <span className="font-mono text-xs uppercase tracking-wider text-black font-semibold">
-                      Enterprise Practice
-                    </span>
-                  </div>
-                  <h3 className="display mt-3 text-xl sm:text-2xl font-semibold text-black leading-snug">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                >
+                  <img
+                    src="/assets/aistudio/clarity_8794722e.webp"
+                    alt=""
+                    className="h-full w-full object-cover object-center grayscale brightness-150 contrast-125 opacity-[0.18] select-none"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-zinc-50/80 via-zinc-50/50 to-zinc-50/30" />
+                </div>
+
+                <div className="relative z-10">
+                  <h3 className="display text-xl sm:text-2xl font-semibold text-black leading-snug">
                     What is Clarity2Cloud?
                   </h3>
                   <p className="mt-3.5 text-base sm:text-[17px] leading-relaxed text-zinc-700">
@@ -140,7 +145,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                 </div>
 
                 {/* Core Practice Pillars Badges */}
-                <div className="mt-8 pt-6 border-t border-black/10">
+                <div className="relative z-10 mt-8 pt-6 border-t border-black/10">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-black/60 font-semibold mb-3">
                     Practice Capabilities:
                   </p>
@@ -415,6 +420,17 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                 onClick={() => handleSisterBrandClick('ritvam', 'https://ritvam.ai')}
                 className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-white/20 bg-black p-8 sm:p-10 hover:border-white/45 transition-colors cursor-pointer group text-left"
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                >
+                  <img
+                    src="/assets/aistudio/Ritvam-_46280299.png"
+                    alt=""
+                    className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 h-[88%] w-auto max-w-[65%] object-contain opacity-[0.18] transition-opacity duration-300 group-hover:opacity-[0.26] select-none"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent" />
+                </div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between gap-3">
                     <AnimatedIconBadge className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-black">
@@ -443,6 +459,18 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                 onClick={() => handleSisterBrandClick('gpumonk', 'https://gpumonk.com')}
                 className="relative overflow-hidden flex flex-col justify-between w-full rounded-3xl border border-white/20 bg-black p-8 sm:p-10 hover:border-white/45 transition-colors cursor-pointer group text-left"
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                >
+                  <img
+                    src="/assets/aistudio/GPUMonk_003579bb.webp"
+                    alt=""
+                    className="absolute right-4 sm:right-8 bottom-0 h-[92%] w-auto max-w-[65%] object-contain object-bottom opacity-[0.22] transition-opacity duration-300 group-hover:opacity-[0.30] select-none"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/45 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                </div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between gap-3">
                     <AnimatedIconBadge className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-black">

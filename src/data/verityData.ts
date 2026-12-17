@@ -1,6 +1,5 @@
 export type PageRoute =
   | 'home'
-  | 'services'
   | 'services/sovereign-intelligence'
   | 'services/elastic-infrastructure'
   | 'services/defensive-ai'
