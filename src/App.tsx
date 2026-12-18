@@ -15,7 +15,6 @@ import {
   DashboardPage,
   DocsOrCasesPage,
 } from './components/SecondaryPages';
-import { RitvamPage } from './components/RitvamPage';
 import { SutraPage } from './components/SutraPage';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -43,7 +42,6 @@ const VALID_ROUTES: PageRoute[] = [
   'services/defensive-ai',
   'services/ai-first-devops',
   'partners',
-  'ritvam',
   'sutra',
   'dashboard',
   'brief',
@@ -221,8 +219,6 @@ export default function App() {
               <InsightsSection onNavigate={handleNavigate} />
             </div>
           )}
-
-          {page === 'ritvam' && <RitvamPage onNavigate={handleNavigate} />}
 
           {page === 'sutra' && <SutraPage onNavigate={handleNavigate} />}
 

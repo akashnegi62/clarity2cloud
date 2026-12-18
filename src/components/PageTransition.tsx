@@ -9,7 +9,6 @@ export const PAGE_TITLES: Record<PageRoute, string> = {
   'services/defensive-ai': 'Defensive AI',
   'services/ai-first-devops': 'AI-First DevOps',
   partners: 'Partners',
-  ritvam: 'Ritvam',
   sutra: 'Sutra',
   dashboard: 'Dashboard',
   brief: 'Book a Consultation',

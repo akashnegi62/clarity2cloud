@@ -238,13 +238,14 @@ export function Footer({ onNavigate }: FaqAndFooterProps) {
               <h3 className="font-display font-semibold text-white mb-4">Our Companies</h3>
               <ul className="space-y-2.5 text-zinc-400">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('ritvam')}
-                    className="hover:text-white transition-colors cursor-pointer"
+                  <a
+                    href="https://ritvam.ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
                   >
                     Ritvam
-                  </button>
+                  </a>
                 </li>
                 <li>
                   <a

@@ -39,7 +39,7 @@ const PRACTICE_AREAS = [
       'Compliance readiness',
     ],
     ctaText: 'Explore Sovereign Intelligence',
-    targetPage: 'ritvam' as PageRoute,
+    targetPage: 'services/sovereign-intelligence' as PageRoute,
     icon: <ShieldCheck className="w-5 h-5 text-black" />,
   },
   {
@@ -73,7 +73,7 @@ const PRACTICE_AREAS = [
       'Runtime observability',
     ],
     ctaText: 'Explore Defensive AI',
-    targetPage: 'ritvam' as PageRoute,
+    targetPage: 'services/defensive-ai' as PageRoute,
     icon: <Lock className="w-5 h-5 text-black" />,
   },
   {

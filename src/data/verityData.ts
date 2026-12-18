@@ -5,7 +5,6 @@ export type PageRoute =
   | 'services/defensive-ai'
   | 'services/ai-first-devops'
   | 'partners'
-  | 'ritvam'
   | 'sutra'
   | 'dashboard'
   | 'brief'

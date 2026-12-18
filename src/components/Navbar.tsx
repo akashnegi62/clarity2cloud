@@ -18,7 +18,6 @@ const SERVICES_MENU_ITEMS: { label: string; page: PageRoute }[] = [
 
 const DARK_HERO_PAGES: PageRoute[] = [
   'home',
-  'ritvam',
   'sutra',
   'partners',
   'case-studies',

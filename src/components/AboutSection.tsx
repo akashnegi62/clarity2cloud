@@ -83,12 +83,8 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
     return () => clearInterval(interval);
   }, [prefersReduced]);
 
-  const handleSisterBrandClick = (brand: 'ritvam' | 'gpumonk', url: string) => {
-    if (brand === 'ritvam') {
-      onNavigate('ritvam');
-    } else {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
+  const handleSisterBrandClick = (_brand: 'ritvam' | 'gpumonk', url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -436,9 +432,15 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
                     <AnimatedIconBadge className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-black">
                       <ShieldCheck className="w-5 h-5 text-white" />
                     </AnimatedIconBadge>
-                    <span className="font-mono text-xs text-white flex items-center gap-1 group-hover:underline">
-                      ritvam.ai <ExternalLink className="w-3.5 h-3.5" />
-                    </span>
+                    <a
+                      href="https://ritvam.ai"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="font-mono text-xs text-white flex items-center gap-1 hover:underline group-hover:underline"
+                    >
+                      Ritvam.ai <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                   <h3 className="display mt-6 text-2xl font-semibold text-white">Ritvam</h3>
                   <p className="mt-3 text-base sm:text-[17px] leading-relaxed text-zinc-300">

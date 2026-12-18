@@ -222,7 +222,11 @@ export function FeaturesShowcase({ onNavigate }: FeaturesShowcaseProps) {
                         className="w-full"
                         onClick={() =>
                           onNavigate(
-                            isRitvam ? 'ritvam' : pillar.id === 'sutra' ? 'sutra' : 'brief'
+                            isRitvam
+                              ? 'services/sovereign-intelligence'
+                              : pillar.id === 'sutra'
+                                ? 'sutra'
+                                : 'brief'
                           )
                         }
                         icon={<ArrowRight className="w-4 h-4" />}
